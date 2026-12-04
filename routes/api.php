@@ -3,8 +3,10 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\DB;
+use App\Http\Controllers\PengukuranController;
 use App\Models\Pengukuran;
 use App\Models\GarduInduk;
+
 
 $updateDashboardSummary = function ($penyulangId) {
 
@@ -142,6 +144,8 @@ Route::post('/pengukuran', function (Request $request) use ($updateDashboardSumm
         'data' => $pengukuran,
     ], 201);
 });
+
+Route::get('/pengukuran/export', [PengukuranController::class, 'export']);
 
 Route::put('/pengukuran/{id}', function (Request $request, $id) use ($updateDashboardSummary) {
     $pengukuran = Pengukuran::findOrFail($id);
@@ -487,7 +491,7 @@ Route::get('/dashboard', function (Request $request) {
             ];
         })
         ->values();
-        
+
     /*
     |--------------------------------------------------------------------------
     | RESPONSE
