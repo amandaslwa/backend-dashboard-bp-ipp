@@ -1,0 +1,3038 @@
+[
+    {
+        "id": 1,
+        "nama": "Cut Mutia",
+        "trafo": "TD-1 GI Prabumulih",
+        "gi": "Prabumulih"
+    },
+    {
+        "id": 2,
+        "nama": "Cut Nyak Dhien",
+        "trafo": "TD-1 GI Prabumulih",
+        "gi": "Prabumulih"
+    },
+    {
+        "id": 3,
+        "nama": "Dewi Sartika",
+        "trafo": "TD-1 GI Prabumulih",
+        "gi": "Prabumulih"
+    },
+    {
+        "id": 4,
+        "nama": "Herlina",
+        "trafo": "TD-1 GI Prabumulih",
+        "gi": "Prabumulih"
+    },
+    {
+        "id": 5,
+        "nama": "Teuku Umar",
+        "trafo": "TD-1 GI Prabumulih",
+        "gi": "Prabumulih"
+    },
+    {
+        "id": 6,
+        "nama": "Pattimura",
+        "trafo": "TD-1 GI Prabumulih",
+        "gi": "Prabumulih"
+    },
+    {
+        "id": 7,
+        "nama": "Diponegoro",
+        "trafo": "TD-1 GI Prabumulih",
+        "gi": "Prabumulih"
+    },
+    {
+        "id": 8,
+        "nama": "Express Kartini",
+        "trafo": "TD-2 GI Prabumulih",
+        "gi": "Prabumulih"
+    },
+    {
+        "id": 9,
+        "nama": "Fatmawati",
+        "trafo": "TD-2 GI Prabumulih",
+        "gi": "Prabumulih"
+    },
+    {
+        "id": 10,
+        "nama": "Hasanuddin",
+        "trafo": "TD-2 GI Prabumulih",
+        "gi": "Prabumulih"
+    },
+    {
+        "id": 11,
+        "nama": "Dewantara",
+        "trafo": "TD-3 GI Prabumulih",
+        "gi": "Prabumulih"
+    },
+    {
+        "id": 12,
+        "nama": "Dieng",
+        "trafo": "TD-1 GI Simpang Tiga",
+        "gi": "Simpang Tiga"
+    },
+    {
+        "id": 13,
+        "nama": "Kinibalu",
+        "trafo": "TD-1 GI Simpang Tiga",
+        "gi": "Simpang Tiga"
+    },
+    {
+        "id": 45,
+        "nama": "DPS 14",
+        "trafo": "TD-1 GI Dipasena",
+        "gi": "Dipasena"
+    },
+    {
+        "id": 46,
+        "nama": "PEMPEK",
+        "trafo": "TD-1 GI Betung",
+        "gi": "Betung"
+    },
+    {
+        "id": 47,
+        "nama": "BAKWAN",
+        "trafo": "TD-1 GI Betung",
+        "gi": "Betung"
+    },
+    {
+        "id": 48,
+        "nama": "MODEL",
+        "trafo": "TD-1 GI Betung",
+        "gi": "Betung"
+    },
+    {
+        "id": 49,
+        "nama": "LENGGANG",
+        "trafo": "TD-1 GI Betung",
+        "gi": "Betung"
+    },
+    {
+        "id": 50,
+        "nama": "BURGO",
+        "trafo": "TD-2 GI Betung",
+        "gi": "Betung"
+    },
+    {
+        "id": 51,
+        "nama": "CELIMPUNGAN",
+        "trafo": "TD-2 GI Betung",
+        "gi": "Betung"
+    },
+    {
+        "id": 52,
+        "nama": "TEMPOYAK",
+        "trafo": "TD-2 GI Betung",
+        "gi": "Betung"
+    },
+    {
+        "id": 53,
+        "nama": "KROKET",
+        "trafo": "TD-2 GI Betung",
+        "gi": "Betung"
+    },
+    {
+        "id": 54,
+        "nama": "KEDONDONG",
+        "trafo": "TD-1 GI Boom Baru",
+        "gi": "Boom Baru"
+    },
+    {
+        "id": 55,
+        "nama": "SIRSAK",
+        "trafo": "TD-1 GI Boom Baru",
+        "gi": "Boom Baru"
+    },
+    {
+        "id": 56,
+        "nama": "BELIMBING",
+        "trafo": "TD-1 GI Boom Baru",
+        "gi": "Boom Baru"
+    },
+    {
+        "id": 57,
+        "nama": "APEL",
+        "trafo": "TD-1 GI Boom Baru",
+        "gi": "Boom Baru"
+    },
+    {
+        "id": 58,
+        "nama": "BLUEBERRY",
+        "trafo": "TD-1 GI Boom Baru",
+        "gi": "Boom Baru"
+    },
+    {
+        "id": 59,
+        "nama": "DURIAN",
+        "trafo": "TD-1 GI Boom Baru",
+        "gi": "Boom Baru"
+    },
+    {
+        "id": 60,
+        "nama": "CERI",
+        "trafo": "TD-1 GI Boom Baru",
+        "gi": "Boom Baru"
+    },
+    {
+        "id": 61,
+        "nama": "KURMA",
+        "trafo": "TD-2 GI Boom Baru",
+        "gi": "Boom Baru"
+    },
+    {
+        "id": 62,
+        "nama": "ANGGUR",
+        "trafo": "TD-2 GI Boom Baru",
+        "gi": "Boom Baru"
+    },
+    {
+        "id": 63,
+        "nama": "KELENGKENG",
+        "trafo": "TD-2 GI Boom Baru",
+        "gi": "Boom Baru"
+    },
+    {
+        "id": 64,
+        "nama": "JERUK",
+        "trafo": "TD-2 GI Boom Baru",
+        "gi": "Boom Baru"
+    },
+    {
+        "id": 65,
+        "nama": "POSO",
+        "trafo": "TD-1 GI BORANG",
+        "gi": "BORANG"
+    },
+    {
+        "id": 66,
+        "nama": "MANINJAU",
+        "trafo": "TD-1 GI BORANG",
+        "gi": "BORANG"
+    },
+    {
+        "id": 67,
+        "nama": "SINGKARAK",
+        "trafo": "TD-1 GI BORANG",
+        "gi": "BORANG"
+    },
+    {
+        "id": 68,
+        "nama": "RANAU",
+        "trafo": "TD-1 GI BORANG",
+        "gi": "BORANG"
+    },
+    {
+        "id": 69,
+        "nama": "BADAK",
+        "trafo": "TD-1 GI Bukit Siguntang",
+        "gi": "Bukit Siguntang"
+    },
+    {
+        "id": 70,
+        "nama": "UNTA",
+        "trafo": "TD-1 GI Bukit Siguntang",
+        "gi": "Bukit Siguntang"
+    },
+    {
+        "id": 71,
+        "nama": "MUSANG",
+        "trafo": "TD-1 GI Bukit Siguntang",
+        "gi": "Bukit Siguntang"
+    },
+    {
+        "id": 72,
+        "nama": "BERUANG",
+        "trafo": "TD-1 GI Bukit Siguntang",
+        "gi": "Bukit Siguntang"
+    },
+    {
+        "id": 73,
+        "nama": "KUDA",
+        "trafo": "TD-2 GI Bukit Siguntang",
+        "gi": "Bukit Siguntang"
+    },
+    {
+        "id": 74,
+        "nama": "DOMBA",
+        "trafo": "TD-2 GI Bukit Siguntang",
+        "gi": "Bukit Siguntang"
+    },
+    {
+        "id": 75,
+        "nama": "RUSA",
+        "trafo": "TD-2 GI Bukit Siguntang",
+        "gi": "Bukit Siguntang"
+    },
+    {
+        "id": 76,
+        "nama": "KIJANG",
+        "trafo": "TD-2 GI Bukit Siguntang",
+        "gi": "Bukit Siguntang"
+    },
+    {
+        "id": 77,
+        "nama": "KANCIL",
+        "trafo": "TD-2 GI Bukit Siguntang",
+        "gi": "Bukit Siguntang"
+    },
+    {
+        "id": 78,
+        "nama": "SERIGALA",
+        "trafo": "TD-3 GI Bukit Siguntang",
+        "gi": "Bukit Siguntang"
+    },
+    {
+        "id": 79,
+        "nama": "SINGA",
+        "trafo": "TD-3 GI Bukit Siguntang",
+        "gi": "Bukit Siguntang"
+    },
+    {
+        "id": 80,
+        "nama": "BANTENG",
+        "trafo": "TD-3 GI Bukit Siguntang",
+        "gi": "Bukit Siguntang"
+    },
+    {
+        "id": 81,
+        "nama": "MACAN",
+        "trafo": "TD-3 GI Bukit Siguntang",
+        "gi": "Bukit Siguntang"
+    },
+    {
+        "id": 82,
+        "nama": "HARIMAU",
+        "trafo": "TD-3 GI Bukit Siguntang",
+        "gi": "Bukit Siguntang"
+    },
+    {
+        "id": 83,
+        "nama": "KAPUK",
+        "trafo": "TD-1 GI Bungaran",
+        "gi": "Bungaran"
+    },
+    {
+        "id": 84,
+        "nama": "UNGLEN",
+        "trafo": "TD-1 GI Bungaran",
+        "gi": "Bungaran"
+    },
+    {
+        "id": 85,
+        "nama": "SUNGKAI",
+        "trafo": "TD-1 GI Bungaran",
+        "gi": "Bungaran"
+    },
+    {
+        "id": 86,
+        "nama": "AKASIA",
+        "trafo": "TD-1 GI Bungaran",
+        "gi": "Bungaran"
+    },
+    {
+        "id": 87,
+        "nama": "TEMBESU",
+        "trafo": "TD-2 GI Bungaran",
+        "gi": "Bungaran"
+    },
+    {
+        "id": 88,
+        "nama": "MERANTI",
+        "trafo": "TD-2 GI Bungaran",
+        "gi": "Bungaran"
+    },
+    {
+        "id": 89,
+        "nama": "CENDANA",
+        "trafo": "TD-2 GI Bungaran",
+        "gi": "Bungaran"
+    },
+    {
+        "id": 90,
+        "nama": "GEBANG",
+        "trafo": "TD-2 GI Bungaran",
+        "gi": "Bungaran"
+    },
+    {
+        "id": 91,
+        "nama": "MERAWAN",
+        "trafo": "TD-2 GI Bungaran",
+        "gi": "Bungaran"
+    },
+    {
+        "id": 92,
+        "nama": "KLORIN",
+        "trafo": "TD-1 GI Gandus",
+        "gi": "Gandus"
+    },
+    {
+        "id": 93,
+        "nama": "BESI",
+        "trafo": "TD-1 GI Gandus",
+        "gi": "Gandus"
+    },
+    {
+        "id": 94,
+        "nama": "NIKEL",
+        "trafo": "TD-1 GI Gandus",
+        "gi": "Gandus"
+    },
+    {
+        "id": 95,
+        "nama": "TIMBAL",
+        "trafo": "TD-1 GI Gandus",
+        "gi": "Gandus"
+    },
+    {
+        "id": 96,
+        "nama": "SENG",
+        "trafo": "TD-1 GI Gandus",
+        "gi": "Gandus"
+    },
+    {
+        "id": 97,
+        "nama": "NATRIUM",
+        "trafo": "TD-1 GI Gandus",
+        "gi": "Gandus"
+    },
+    {
+        "id": 98,
+        "nama": "HIDROGEN",
+        "trafo": "TD-2 GI Gandus",
+        "gi": "Gandus"
+    },
+    {
+        "id": 99,
+        "nama": "NEON",
+        "trafo": "TD-2 GI Gandus",
+        "gi": "Gandus"
+    },
+    {
+        "id": 100,
+        "nama": "HELIUM",
+        "trafo": "TD-2 GI Gandus",
+        "gi": "Gandus"
+    },
+    {
+        "id": 101,
+        "nama": "OKSIGEN",
+        "trafo": "TD-2 GI Gandus",
+        "gi": "Gandus"
+    },
+    {
+        "id": 102,
+        "nama": "KRIPTON",
+        "trafo": "TD-2 GI Gandus",
+        "gi": "Gandus"
+    },
+    {
+        "id": 103,
+        "nama": "SILIKON",
+        "trafo": "TD-2 GI Gandus",
+        "gi": "Gandus"
+    },
+    {
+        "id": 104,
+        "nama": "BANJAR",
+        "trafo": "TD-1 GI New Jakabaring",
+        "gi": "New Jakabaring"
+    },
+    {
+        "id": 105,
+        "nama": "SINGOSARI",
+        "trafo": "TD-1 GI New Jakabaring",
+        "gi": "New Jakabaring"
+    },
+    {
+        "id": 106,
+        "nama": "MATARAM",
+        "trafo": "TD-1 GI New Jakabaring",
+        "gi": "New Jakabaring"
+    },
+    {
+        "id": 107,
+        "nama": "KUTAI",
+        "trafo": "TD-1 GI New Jakabaring",
+        "gi": "New Jakabaring"
+    },
+    {
+        "id": 108,
+        "nama": "PADJAJARAN",
+        "trafo": "TD-1 GI New Jakabaring",
+        "gi": "New Jakabaring"
+    },
+    {
+        "id": 109,
+        "nama": "MAJAPAHIT",
+        "trafo": "TD-1 GI New Jakabaring",
+        "gi": "New Jakabaring"
+    },
+    {
+        "id": 110,
+        "nama": "SRIWIJAYA",
+        "trafo": "TD-1 GI New Jakabaring",
+        "gi": "New Jakabaring"
+    },
+    {
+        "id": 111,
+        "nama": "KAHURIPAN",
+        "trafo": "TD-1 GI New Jakabaring",
+        "gi": "New Jakabaring"
+    },
+    {
+        "id": 112,
+        "nama": "SAMUDERA PASAI",
+        "trafo": "TD-2 GI New Jakabaring",
+        "gi": "New Jakabaring"
+    },
+    {
+        "id": 113,
+        "nama": "DEMAK",
+        "trafo": "TD-2 GI New Jakabaring",
+        "gi": "New Jakabaring"
+    },
+    {
+        "id": 114,
+        "nama": "TARUMANEGARA",
+        "trafo": "TD-2 GI New Jakabaring",
+        "gi": "New Jakabaring"
+    },
+    {
+        "id": 115,
+        "nama": "MALAKA",
+        "trafo": "TD-2 GI New Jakabaring",
+        "gi": "New Jakabaring"
+    },
+    {
+        "id": 116,
+        "nama": "TERNATE",
+        "trafo": "TD-2 GI New Jakabaring",
+        "gi": "New Jakabaring"
+    },
+    {
+        "id": 117,
+        "nama": "KEDIRI",
+        "trafo": "TD-2 GI New Jakabaring",
+        "gi": "New Jakabaring"
+    },
+    {
+        "id": 118,
+        "nama": "KALINGGA",
+        "trafo": "TD-2 GI New Jakabaring",
+        "gi": "New Jakabaring"
+    },
+    {
+        "id": 119,
+        "nama": "TIDORE",
+        "trafo": "TD-2 GI New Jakabaring",
+        "gi": "New Jakabaring"
+    },
+    {
+        "id": 120,
+        "nama": "GOWA",
+        "trafo": "TD-2 GI New Jakabaring",
+        "gi": "New Jakabaring"
+    },
+    {
+        "id": 121,
+        "nama": "GULAT",
+        "trafo": "TD-1 GI KOTA BARAT",
+        "gi": "Kota Barat"
+    },
+    {
+        "id": 122,
+        "nama": "BOXING",
+        "trafo": "TD-1 GI KOTA BARAT",
+        "gi": "Kota Barat"
+    },
+    {
+        "id": 123,
+        "nama": "KARATE",
+        "trafo": "TD-1 GI KOTA BARAT",
+        "gi": "Kota Barat"
+    },
+    {
+        "id": 124,
+        "nama": "KURASH",
+        "trafo": "TD-1 GI KOTA BARAT",
+        "gi": "Kota Barat"
+    },
+    {
+        "id": 125,
+        "nama": "SAMBO",
+        "trafo": "TD-1 GI KOTA BARAT",
+        "gi": "Kota Barat"
+    },
+    {
+        "id": 126,
+        "nama": "WUSHU",
+        "trafo": "TD-1 GI KOTA BARAT",
+        "gi": "Kota Barat"
+    },
+    {
+        "id": 127,
+        "nama": "TAEKWONDO",
+        "trafo": "TD-1 GI KOTA BARAT",
+        "gi": "Kota Barat"
+    },
+    {
+        "id": 128,
+        "nama": "SILAT",
+        "trafo": "TD-1 GI KOTA BARAT",
+        "gi": "Kota Barat"
+    },
+    {
+        "id": 129,
+        "nama": "JUDO",
+        "trafo": "TD-1 GI KOTA BARAT",
+        "gi": "Kota Barat"
+    },
+    {
+        "id": 130,
+        "nama": "JUJITSU",
+        "trafo": "TD-1 GI KOTA BARAT",
+        "gi": "Kota Barat"
+    },
+    {
+        "id": 131,
+        "nama": "SUMO",
+        "trafo": "TD-2 GI KOTA BARAT",
+        "gi": "Kota Barat"
+    },
+    {
+        "id": 132,
+        "nama": "WINGCHUN",
+        "trafo": "TD-2 GI KOTA BARAT",
+        "gi": "Kota Barat"
+    },
+    {
+        "id": 133,
+        "nama": "SELANCAR",
+        "trafo": "TD-1 GI KOTA TIMUR",
+        "gi": "Kota Timur"
+    },
+    {
+        "id": 134,
+        "nama": "DAYUNG",
+        "trafo": "TD-1 GI KOTA TIMUR",
+        "gi": "Kota Timur"
+    },
+    {
+        "id": 135,
+        "nama": "KAYAK",
+        "trafo": "TD-1 GI KOTA TIMUR",
+        "gi": "Kota Timur"
+    },
+    {
+        "id": 136,
+        "nama": "KANO",
+        "trafo": "TD-1 GI KOTA TIMUR",
+        "gi": "Kota Timur"
+    },
+    {
+        "id": 137,
+        "nama": "SKI AIR",
+        "trafo": "TD-1 GI KOTA TIMUR",
+        "gi": "Kota Timur"
+    },
+    {
+        "id": 138,
+        "nama": "SELAM",
+        "trafo": "TD-1 GI KOTA TIMUR",
+        "gi": "Kota Timur"
+    },
+    {
+        "id": 139,
+        "nama": "AKUATIK",
+        "trafo": "TD-1 GI KOTA TIMUR",
+        "gi": "Kota Timur"
+    },
+    {
+        "id": 140,
+        "nama": "RENANG",
+        "trafo": "TD-1 GI KOTA TIMUR",
+        "gi": "Kota Timur"
+    },
+    {
+        "id": 141,
+        "nama": "ROWING",
+        "trafo": "TD-1 GI KOTA TIMUR",
+        "gi": "Kota Timur"
+    },
+    {
+        "id": 142,
+        "nama": "ARUNG JERAM",
+        "trafo": "TD-2 GI KOTA TIMUR",
+        "gi": "Kota Timur"
+    },
+    {
+        "id": 143,
+        "nama": "SCUBA",
+        "trafo": "TD-2 GI KOTA TIMUR",
+        "gi": "Kota Timur"
+    },
+    {
+        "id": 144,
+        "nama": "FLYBOARD",
+        "trafo": "TD-2 GI KOTA TIMUR",
+        "gi": "Kota Timur"
+    },
+    {
+        "id": 145,
+        "nama": "SNORKELING",
+        "trafo": "TD-2 GI KOTA TIMUR",
+        "gi": "Kota Timur"
+    },
+    {
+        "id": 146,
+        "nama": "TESLA",
+        "trafo": "TD-1 GI Kenten",
+        "gi": "Kenten"
+    },
+    {
+        "id": 147,
+        "nama": "MERCEDES",
+        "trafo": "TD-1 GI Kenten",
+        "gi": "Kenten"
+    },
+    {
+        "id": 148,
+        "nama": "BMW",
+        "trafo": "TD-1 GI Kenten",
+        "gi": "Kenten"
+    },
+    {
+        "id": 149,
+        "nama": "NISSAN",
+        "trafo": "TD-1 GI Kenten",
+        "gi": "Kenten"
+    },
+    {
+        "id": 150,
+        "nama": "VOLVO",
+        "trafo": "TD-1 GI Kenten",
+        "gi": "Kenten"
+    },
+    {
+        "id": 151,
+        "nama": "MAZDA",
+        "trafo": "TD-1 GI Kenten",
+        "gi": "Kenten"
+    },
+    {
+        "id": 152,
+        "nama": "HAMMER",
+        "trafo": "TD-1 GI Kenten",
+        "gi": "Kenten"
+    },
+    {
+        "id": 153,
+        "nama": "FORD",
+        "trafo": "TD-1 GI Kenten",
+        "gi": "Kenten"
+    },
+    {
+        "id": 154,
+        "nama": "CHEVROLET",
+        "trafo": "TD-1 GI Kenten",
+        "gi": "Kenten"
+    },
+    {
+        "id": 155,
+        "nama": "SUBARU",
+        "trafo": "TD-1 GI Kenten",
+        "gi": "Kenten"
+    },
+    {
+        "id": 156,
+        "nama": "TOYOTA",
+        "trafo": "TD-1 GI Kenten",
+        "gi": "Kenten"
+    },
+    {
+        "id": 157,
+        "nama": "WULING",
+        "trafo": "TD-1 GI Kenten",
+        "gi": "Kenten"
+    },
+    {
+        "id": 158,
+        "nama": "VESPA",
+        "trafo": "TD-2 GI Kenten",
+        "gi": "Kenten"
+    },
+    {
+        "id": 159,
+        "nama": "YAMAHA",
+        "trafo": "TD-2 GI Kenten",
+        "gi": "Kenten"
+    },
+    {
+        "id": 160,
+        "nama": "KAWASAKI",
+        "trafo": "TD-2 GI Kenten",
+        "gi": "Kenten"
+    },
+    {
+        "id": 161,
+        "nama": "BAJAJ",
+        "trafo": "TD-2 GI Kenten",
+        "gi": "Kenten"
+    },
+    {
+        "id": 162,
+        "nama": "DUCATI",
+        "trafo": "TD-2 GI Kenten",
+        "gi": "Kenten"
+    },
+    {
+        "id": 163,
+        "nama": "APRILIA",
+        "trafo": "TD-2 GI Kenten",
+        "gi": "Kenten"
+    },
+    {
+        "id": 164,
+        "nama": "HARLEY",
+        "trafo": "TD-2 GI Kenten",
+        "gi": "Kenten"
+    },
+    {
+        "id": 165,
+        "nama": "VIAR",
+        "trafo": "TD-2 GI Kenten",
+        "gi": "Kenten"
+    },
+    {
+        "id": 166,
+        "nama": "HONDA",
+        "trafo": "TD-2 GI Kenten",
+        "gi": "Kenten"
+    },
+    {
+        "id": 167,
+        "nama": "SUZUKI",
+        "trafo": "TD-2 GI Kenten",
+        "gi": "Kenten"
+    },
+    {
+        "id": 168,
+        "nama": "KALIMANTAN",
+        "trafo": "TD-1 GI Keramasan",
+        "gi": "Keramasan"
+    },
+    {
+        "id": 169,
+        "nama": "SULAWESI",
+        "trafo": "TD-1 GI Keramasan",
+        "gi": "Keramasan"
+    },
+    {
+        "id": 170,
+        "nama": "SERIBU",
+        "trafo": "TD-1 GI Keramasan",
+        "gi": "Keramasan"
+    },
+    {
+        "id": 171,
+        "nama": "BORANG",
+        "trafo": "TD-1 GI Keramasan",
+        "gi": "Keramasan"
+    },
+    {
+        "id": 172,
+        "nama": "NATUNA",
+        "trafo": "TD-1 GI Keramasan",
+        "gi": "Keramasan"
+    },
+    {
+        "id": 173,
+        "nama": "BATAM",
+        "trafo": "TD-1 GI Keramasan",
+        "gi": "Keramasan"
+    },
+    {
+        "id": 174,
+        "nama": "JAWA",
+        "trafo": "TD-1 GI Keramasan",
+        "gi": "Keramasan"
+    },
+    {
+        "id": 175,
+        "nama": "BALI",
+        "trafo": "TD-2 GI Keramasan",
+        "gi": "Keramasan"
+    },
+    {
+        "id": 176,
+        "nama": "PAPUA",
+        "trafo": "TD-2 GI Keramasan",
+        "gi": "Keramasan"
+    },
+    {
+        "id": 177,
+        "nama": "TOMAT",
+        "trafo": "TD-1 GI Mariana",
+        "gi": "Mariana"
+    },
+    {
+        "id": 178,
+        "nama": "BROKOLI",
+        "trafo": "TD-1 GI Mariana",
+        "gi": "Mariana"
+    },
+    {
+        "id": 179,
+        "nama": "KENTANG",
+        "trafo": "TD-1 GI Mariana",
+        "gi": "Mariana"
+    },
+    {
+        "id": 180,
+        "nama": "BUNCIS",
+        "trafo": "TD-1 GI Mariana",
+        "gi": "Mariana"
+    },
+    {
+        "id": 181,
+        "nama": "CUNGKEDIRO",
+        "trafo": "TD-1 GI Mariana",
+        "gi": "Mariana"
+    },
+    {
+        "id": 182,
+        "nama": "SELADA",
+        "trafo": "TD-2 GI Mariana",
+        "gi": "Mariana"
+    },
+    {
+        "id": 183,
+        "nama": "WORTEL",
+        "trafo": "TD-2 GI Mariana",
+        "gi": "Mariana"
+    },
+    {
+        "id": 184,
+        "nama": "SELEDRI",
+        "trafo": "TD-2 GI Mariana",
+        "gi": "Mariana"
+    },
+    {
+        "id": 185,
+        "nama": "BAYAM",
+        "trafo": "TD-2 GI Mariana",
+        "gi": "Mariana"
+    },
+    {
+        "id": 186,
+        "nama": "PAPRIKA",
+        "trafo": "TD-2 GI Mariana",
+        "gi": "Mariana"
+    },
+    {
+        "id": 187,
+        "nama": "PARE",
+        "trafo": "TD-2 GI Mariana",
+        "gi": "Mariana"
+    },
+    {
+        "id": 188,
+        "nama": "KECAMBAH",
+        "trafo": "TD-2 GI Mariana",
+        "gi": "Mariana"
+    },
+    {
+        "id": 189,
+        "nama": "PARKIT",
+        "trafo": "TD-1 GI Seduduk Putih",
+        "gi": "Seduduk Putih"
+    },
+    {
+        "id": 190,
+        "nama": "CENDRAWASIH",
+        "trafo": "TD-1 GI Seduduk Putih",
+        "gi": "Seduduk Putih"
+    },
+    {
+        "id": 191,
+        "nama": "KACER",
+        "trafo": "TD-1 GI Seduduk Putih",
+        "gi": "Seduduk Putih"
+    },
+    {
+        "id": 192,
+        "nama": "BEO",
+        "trafo": "TD-1 GI Seduduk Putih",
+        "gi": "Seduduk Putih"
+    },
+    {
+        "id": 193,
+        "nama": "KENARI",
+        "trafo": "TD-1 GI Seduduk Putih",
+        "gi": "Seduduk Putih"
+    },
+    {
+        "id": 194,
+        "nama": "MERAK",
+        "trafo": "TD-1 GI Seduduk Putih",
+        "gi": "Seduduk Putih"
+    },
+    {
+        "id": 195,
+        "nama": "PIPIT",
+        "trafo": "TD-1 GI Seduduk Putih",
+        "gi": "Seduduk Putih"
+    },
+    {
+        "id": 196,
+        "nama": "CAMAR",
+        "trafo": "TD-1 GI Seduduk Putih",
+        "gi": "Seduduk Putih"
+    },
+    {
+        "id": 197,
+        "nama": "MURAI",
+        "trafo": "TD-2 GI Seduduk Putih",
+        "gi": "Seduduk Putih"
+    },
+    {
+        "id": 198,
+        "nama": "MERPATI",
+        "trafo": "TD-2 GI Seduduk Putih",
+        "gi": "Seduduk Putih"
+    },
+    {
+        "id": 199,
+        "nama": "WALET",
+        "trafo": "TD-2 GI Seduduk Putih",
+        "gi": "Seduduk Putih"
+    },
+    {
+        "id": 200,
+        "nama": "KUTILANG",
+        "trafo": "TD-2 GI Seduduk Putih",
+        "gi": "Seduduk Putih"
+    },
+    {
+        "id": 201,
+        "nama": "RAWAS",
+        "trafo": "TD-1 GI Sei Juaro",
+        "gi": "Sei Juaro"
+    },
+    {
+        "id": 202,
+        "nama": "LEMATANG",
+        "trafo": "TD-1 GI Sei Juaro",
+        "gi": "Sei Juaro"
+    },
+    {
+        "id": 203,
+        "nama": "OGAN",
+        "trafo": "TD-1 GI Sei Juaro",
+        "gi": "Sei Juaro"
+    },
+    {
+        "id": 204,
+        "nama": "KOMERING",
+        "trafo": "TD-1 GI Sei Juaro",
+        "gi": "Sei Juaro"
+    },
+    {
+        "id": 205,
+        "nama": "BELABAK",
+        "trafo": "TD-1 GI Sei Juaro",
+        "gi": "Sei Juaro"
+    },
+    {
+        "id": 206,
+        "nama": "KELINGI",
+        "trafo": "TD-2 GI Sei Juaro",
+        "gi": "Sei Juaro"
+    },
+    {
+        "id": 207,
+        "nama": "KIKIM",
+        "trafo": "TD-2 GI Sei Juaro",
+        "gi": "Sei Juaro"
+    },
+    {
+        "id": 208,
+        "nama": "ENIM",
+        "trafo": "TD-2 GI Sei Juaro",
+        "gi": "Sei Juaro"
+    },
+    {
+        "id": 209,
+        "nama": "BELIDO",
+        "trafo": "TD-1 GI Sei Kedukan",
+        "gi": "Sei Kedukan"
+    },
+    {
+        "id": 210,
+        "nama": "GURAMI",
+        "trafo": "TD-1 GI Sei Kedukan",
+        "gi": "Sei Kedukan"
+    },
+    {
+        "id": 211,
+        "nama": "LELE",
+        "trafo": "TD-1 GI Sei Kedukan",
+        "gi": "Sei Kedukan"
+    },
+    {
+        "id": 212,
+        "nama": "BAUNG",
+        "trafo": "TD-1 GI Sei Kedukan",
+        "gi": "Sei Kedukan"
+    },
+    {
+        "id": 213,
+        "nama": "ARWANA",
+        "trafo": "TD-1 GI Sei Kedukan",
+        "gi": "Sei Kedukan"
+    },
+    {
+        "id": 214,
+        "nama": "TENGGIRI",
+        "trafo": "TD-2 GI Sei Kedukan",
+        "gi": "Sei Kedukan"
+    },
+    {
+        "id": 215,
+        "nama": "MANDAU",
+        "trafo": "TD-1 GI Sekayu",
+        "gi": "Sekayu"
+    },
+    {
+        "id": 216,
+        "nama": "KUJANG",
+        "trafo": "TD-1 GI Sekayu",
+        "gi": "Sekayu"
+    },
+    {
+        "id": 217,
+        "nama": "RENCONG",
+        "trafo": "TD-1 GI Sekayu",
+        "gi": "Sekayu"
+    },
+    {
+        "id": 218,
+        "nama": "BADIK",
+        "trafo": "TD-1 GI Sekayu",
+        "gi": "Sekayu"
+    },
+    {
+        "id": 219,
+        "nama": "CELURIT",
+        "trafo": "TD-1 GI Sekayu",
+        "gi": "Sekayu"
+    },
+    {
+        "id": 220,
+        "nama": "SUMPIT",
+        "trafo": "TD-1 GI Sekayu",
+        "gi": "Sekayu"
+    },
+    {
+        "id": 221,
+        "nama": "BACAN",
+        "trafo": "TD-MOBILE GI Sekayu",
+        "gi": "Sekayu"
+    },
+    {
+        "id": 222,
+        "nama": "BUNGUR",
+        "trafo": "TD-MOBILE GI Sekayu",
+        "gi": "Sekayu"
+    },
+    {
+        "id": 223,
+        "nama": "MENDUT",
+        "trafo": "TD-1 GI Sei Lilin",
+        "gi": "Sei Lilin"
+    },
+    {
+        "id": 224,
+        "nama": "BOROBUDUR",
+        "trafo": "TD-1 GI Sei Lilin",
+        "gi": "Sei Lilin"
+    },
+    {
+        "id": 225,
+        "nama": "PRAMBANAN",
+        "trafo": "TD-1 GI Sei Lilin",
+        "gi": "Sei Lilin"
+    },
+    {
+        "id": 226,
+        "nama": "KALASAN",
+        "trafo": "TD-1 GI Sei Lilin",
+        "gi": "Sei Lilin"
+    },
+    {
+        "id": 227,
+        "nama": "PANDU",
+        "trafo": "TD-1 GI Talang Kelapa",
+        "gi": "Talang Kelapa"
+    },
+    {
+        "id": 228,
+        "nama": "BIMA",
+        "trafo": "TD-1 GI Talang Kelapa",
+        "gi": "Talang Kelapa"
+    },
+    {
+        "id": 229,
+        "nama": "ARJUNA",
+        "trafo": "TD-1 GI Talang Kelapa",
+        "gi": "Talang Kelapa"
+    },
+    {
+        "id": 230,
+        "nama": "NAKULA",
+        "trafo": "TD-1 GI Talang Kelapa",
+        "gi": "Talang Kelapa"
+    },
+    {
+        "id": 231,
+        "nama": "SRIKANDI",
+        "trafo": "TD-1 GI Talang Kelapa",
+        "gi": "Talang Kelapa"
+    },
+    {
+        "id": 232,
+        "nama": "KRISNA",
+        "trafo": "TD-1 GI Talang Kelapa",
+        "gi": "Talang Kelapa"
+    },
+    {
+        "id": 233,
+        "nama": "SEMAR",
+        "trafo": "TD-1 GI Talang Kelapa",
+        "gi": "Talang Kelapa"
+    },
+    {
+        "id": 234,
+        "nama": "GATOTKACA",
+        "trafo": "TD-1 GI Talang Kelapa",
+        "gi": "Talang Kelapa"
+    },
+    {
+        "id": 235,
+        "nama": "HANOMAN",
+        "trafo": "TD-1 GI Talang Kelapa",
+        "gi": "Talang Kelapa"
+    },
+    {
+        "id": 236,
+        "nama": "PETRUK",
+        "trafo": "TD-1 GI Talang Kelapa",
+        "gi": "Talang Kelapa"
+    },
+    {
+        "id": 237,
+        "nama": "YUDISTIRA",
+        "trafo": "TD-3 GI Talang Kelapa",
+        "gi": "Talang Kelapa"
+    },
+    {
+        "id": 238,
+        "nama": "SADEWA",
+        "trafo": "TD-3 GI Talang Kelapa",
+        "gi": "Talang Kelapa"
+    },
+    {
+        "id": 239,
+        "nama": "KUNTI",
+        "trafo": "TD-3 GI Talang Kelapa",
+        "gi": "Talang Kelapa"
+    },
+    {
+        "id": 240,
+        "nama": "SUGRIWA",
+        "trafo": "TD-3 GI Talang Kelapa",
+        "gi": "Talang Kelapa"
+    },
+    {
+        "id": 241,
+        "nama": "RAMA",
+        "trafo": "TD-3 GI Talang Kelapa",
+        "gi": "Talang Kelapa"
+    },
+    {
+        "id": 242,
+        "nama": "SURABAYA",
+        "trafo": "TD-1 GI Talang Ratu",
+        "gi": "Talang Ratu"
+    },
+    {
+        "id": 243,
+        "nama": "BANDUNG",
+        "trafo": "TD-1 GI Talang Ratu",
+        "gi": "Talang Ratu"
+    },
+    {
+        "id": 244,
+        "nama": "LAMPUNG",
+        "trafo": "TD-1 GI Talang Ratu",
+        "gi": "Talang Ratu"
+    },
+    {
+        "id": 245,
+        "nama": "ACEH",
+        "trafo": "TD-1 GI Talang Ratu",
+        "gi": "Talang Ratu"
+    },
+    {
+        "id": 246,
+        "nama": "RIAU",
+        "trafo": "TD-1 GI Talang Ratu",
+        "gi": "Talang Ratu"
+    },
+    {
+        "id": 247,
+        "nama": "MANADO",
+        "trafo": "TD-3 GI Talang Ratu",
+        "gi": "Talang Ratu"
+    },
+    {
+        "id": 248,
+        "nama": "YOGYA",
+        "trafo": "TD-3 GI Talang Ratu",
+        "gi": "Talang Ratu"
+    },
+    {
+        "id": 249,
+        "nama": "JAKARTA",
+        "trafo": "TD-3 GI Talang Ratu",
+        "gi": "Talang Ratu"
+    },
+    {
+        "id": 250,
+        "nama": "PADANG",
+        "trafo": "TD-3 GI Talang Ratu",
+        "gi": "Talang Ratu"
+    },
+    {
+        "id": 251,
+        "nama": "MAKASSAR",
+        "trafo": "TD-3 GI Talang Ratu",
+        "gi": "Talang Ratu"
+    },
+    {
+        "id": 252,
+        "nama": "JAMBI",
+        "trafo": "TD-3 GI Talang Ratu",
+        "gi": "Talang Ratu"
+    },
+    {
+        "id": 253,
+        "nama": "TARAKAN",
+        "trafo": "TD-3 GI Talang Ratu",
+        "gi": "Talang Ratu"
+    },
+    {
+        "id": 254,
+        "nama": "KARGO",
+        "trafo": "TD-2 GI Tanjung Api Api",
+        "gi": "Tanjung Api Api"
+    },
+    {
+        "id": 255,
+        "nama": "FERRY",
+        "trafo": "TD-2 GI Tanjung Api Api",
+        "gi": "Tanjung Api Api"
+    },
+    {
+        "id": 256,
+        "nama": "RORO",
+        "trafo": "TD-2 GI Tanjung Api Api",
+        "gi": "Tanjung Api Api"
+    },
+    {
+        "id": 257,
+        "nama": "PINISI",
+        "trafo": "TD-2 GI Tanjung Api Api",
+        "gi": "Tanjung Api Api"
+    },
+    {
+        "id": 259,
+        "nama": "KENCUR",
+        "trafo": "TD-1 GI Gumawang",
+        "gi": "Gumawang"
+    },
+    {
+        "id": 260,
+        "nama": "Laos",
+        "trafo": "TD-1 GI Gumawang",
+        "gi": "Gumawang"
+    },
+    {
+        "id": 261,
+        "nama": "JAHE",
+        "trafo": "TD-1 GI Gumawang",
+        "gi": "Gumawang"
+    },
+    {
+        "id": 262,
+        "nama": "SERAI",
+        "trafo": "TD-1 GI Gumawang",
+        "gi": "Gumawang"
+    },
+    {
+        "id": 263,
+        "nama": "LEMPUYANG",
+        "trafo": "TD-1 GI Gumawang",
+        "gi": "Gumawang"
+    },
+    {
+        "id": 264,
+        "nama": "SALAM",
+        "trafo": "TD-1 GI Gumawang",
+        "gi": "Gumawang"
+    },
+    {
+        "id": 265,
+        "nama": "CABE",
+        "trafo": "TD-2 GI Gumawang",
+        "gi": "Gumawang"
+    },
+    {
+        "id": 266,
+        "nama": "KETUMBAR",
+        "trafo": "TD-2 GI Gumawang",
+        "gi": "Gumawang"
+    },
+    {
+        "id": 267,
+        "nama": "MERICA",
+        "trafo": "TD-2 GI Gumawang",
+        "gi": "Gumawang"
+    },
+    {
+        "id": 268,
+        "nama": "SELASIH",
+        "trafo": "TD-3 GI Gumawang",
+        "gi": "Gumawang"
+    },
+    {
+        "id": 269,
+        "nama": "BAWANG",
+        "trafo": "TD-3 GI Gumawang",
+        "gi": "Gumawang"
+    },
+    {
+        "id": 270,
+        "nama": "SANUR",
+        "trafo": "TD-1 GI Kayu Agung",
+        "gi": "Kayu Agung"
+    },
+    {
+        "id": 271,
+        "nama": "PANGANDARAN",
+        "trafo": "TD-1 GI Kayu Agung",
+        "gi": "Kayu Agung"
+    },
+    {
+        "id": 272,
+        "nama": "CARITA",
+        "trafo": "TD-1 GI Kayu Agung",
+        "gi": "Kayu Agung"
+    },
+    {
+        "id": 273,
+        "nama": "JIMBARAN",
+        "trafo": "TD-1 GI Kayu Agung",
+        "gi": "Kayu Agung"
+    },
+    {
+        "id": 274,
+        "nama": "ANCOL",
+        "trafo": "TD-1 GI Kayu Agung",
+        "gi": "Kayu Agung"
+    },
+    {
+        "id": 275,
+        "nama": "ANYER",
+        "trafo": "TD-1 GI Kayu Agung",
+        "gi": "Kayu Agung"
+    },
+    {
+        "id": 276,
+        "nama": "PARANGTRITIS",
+        "trafo": "TD-1 GI Kayu Agung",
+        "gi": "Kayu Agung"
+    },
+    {
+        "id": 277,
+        "nama": "SUKAMADE",
+        "trafo": "TD-1 GI Kayu Agung",
+        "gi": "Kayu Agung"
+    },
+    {
+        "id": 290,
+        "nama": "KELUD",
+        "trafo": "TD-1 GI Simpang Tiga",
+        "gi": "Simpang Tiga"
+    },
+    {
+        "id": 291,
+        "nama": "SEMINUNG",
+        "trafo": "TD-1 GI Simpang Tiga",
+        "gi": "Simpang Tiga"
+    },
+    {
+        "id": 292,
+        "nama": "GALUNGGUNG",
+        "trafo": "TD-1 GI Simpang Tiga",
+        "gi": "Simpang Tiga"
+    },
+    {
+        "id": 293,
+        "nama": "KRAKATAU",
+        "trafo": "TD-2 GI Simpang Tiga",
+        "gi": "Simpang Tiga"
+    },
+    {
+        "id": 294,
+        "nama": "DEMPO",
+        "trafo": "TD-1 GI Simpang Tiga",
+        "gi": "Simpang Tiga"
+    },
+    {
+        "id": 295,
+        "nama": "MERAPI",
+        "trafo": "TD-2 GI Simpang Tiga",
+        "gi": "Simpang Tiga"
+    },
+    {
+        "id": 296,
+        "nama": "SEMERU",
+        "trafo": "TD-2 GI Simpang Tiga",
+        "gi": "Simpang Tiga"
+    },
+    {
+        "id": 297,
+        "nama": "KAWI",
+        "trafo": "TD-2 GI Simpang Tiga",
+        "gi": "Simpang Tiga"
+    },
+    {
+        "id": 298,
+        "nama": "KERINCI",
+        "trafo": "TD-2 GI Simpang Tiga",
+        "gi": "Simpang Tiga"
+    },
+    {
+        "id": 299,
+        "nama": "BROMO",
+        "trafo": "TD-2 GI Simpang Tiga",
+        "gi": "Simpang Tiga"
+    },
+    {
+        "id": 300,
+        "nama": "MERBABU",
+        "trafo": "TD-3 GI Simpang Tiga",
+        "gi": "Simpang Tiga"
+    },
+    {
+        "id": 301,
+        "nama": "RINJANI",
+        "trafo": "TD-3 GI Simpang Tiga",
+        "gi": "Simpang Tiga"
+    },
+    {
+        "id": 302,
+        "nama": "SINGGALANG",
+        "trafo": "TD-3 GI Simpang Tiga",
+        "gi": "Simpang Tiga"
+    },
+    {
+        "id": 303,
+        "nama": "LIBRA",
+        "trafo": "TD-1 GI Lahat",
+        "gi": "Lahat"
+    },
+    {
+        "id": 304,
+        "nama": "VIRGO",
+        "trafo": "TD-1 GI Lahat",
+        "gi": "Lahat"
+    },
+    {
+        "id": 305,
+        "nama": "GEMINI",
+        "trafo": "TD-1 GI Lahat",
+        "gi": "Lahat"
+    },
+    {
+        "id": 306,
+        "nama": "SAGITARIUS",
+        "trafo": "TD-1 GI Lahat",
+        "gi": "Lahat"
+    },
+    {
+        "id": 307,
+        "nama": "ARIES",
+        "trafo": "TD-2 GI Lahat",
+        "gi": "Lahat"
+    },
+    {
+        "id": 308,
+        "nama": "SCORPIO",
+        "trafo": "TD-2 GI Lahat",
+        "gi": "Lahat"
+    },
+    {
+        "id": 309,
+        "nama": "LEO",
+        "trafo": "TD-2 GI Lahat",
+        "gi": "Lahat"
+    },
+    {
+        "id": 310,
+        "nama": "TAURUS",
+        "trafo": "TD-2 GI Lahat",
+        "gi": "Lahat"
+    },
+    {
+        "id": 311,
+        "nama": "MATAHARI",
+        "trafo": "TD-1 GI Pagaralam",
+        "gi": "Pagaralam"
+    },
+    {
+        "id": 312,
+        "nama": "GALAXI",
+        "trafo": "TD-1 GI Pagaralam",
+        "gi": "Pagaralam"
+    },
+    {
+        "id": 313,
+        "nama": "METEOR",
+        "trafo": "TD-1 GI Pagaralam",
+        "gi": "Pagaralam"
+    },
+    {
+        "id": 314,
+        "nama": "BINTANG",
+        "trafo": "TD-3 GI Pagaralam",
+        "gi": "Pagaralam"
+    },
+    {
+        "id": 315,
+        "nama": "TULIP",
+        "trafo": "TD-1 GI Bukit Asam",
+        "gi": "Bukit Asam"
+    },
+    {
+        "id": 316,
+        "nama": "EDELWEISS",
+        "trafo": "TD-1 GI Bukit Asam",
+        "gi": "Bukit Asam"
+    },
+    {
+        "id": 317,
+        "nama": "BOUGENVILE",
+        "trafo": "TD-1 GI Bukit Asam",
+        "gi": "Bukit Asam"
+    },
+    {
+        "id": 318,
+        "nama": "SAKURA",
+        "trafo": "TD-2 GI Bukit Asam",
+        "gi": "Bukit Asam"
+    },
+    {
+        "id": 319,
+        "nama": "KAMBOJA",
+        "trafo": "TD-2 GI Bukit Asam",
+        "gi": "Bukit Asam"
+    },
+    {
+        "id": 320,
+        "nama": "FLAMBOYAN",
+        "trafo": "TD-2 GI Bukit Asam",
+        "gi": "Bukit Asam"
+    },
+    {
+        "id": 321,
+        "nama": "KENANGA",
+        "trafo": "TD-2 GI Bukit Asam",
+        "gi": "Bukit Asam"
+    },
+    {
+        "id": 322,
+        "nama": "MAWAR",
+        "trafo": "TD-2 GI Bukit Asam",
+        "gi": "Bukit Asam"
+    },
+    {
+        "id": 323,
+        "nama": "MELATI",
+        "trafo": "TD-2 GI Bukit Asam",
+        "gi": "Bukit Asam"
+    },
+    {
+        "id": 324,
+        "nama": "CEMPAKA",
+        "trafo": "TD-2 GI Bukit Asam",
+        "gi": "Bukit Asam"
+    },
+    {
+        "id": 325,
+        "nama": "ANYELIR",
+        "trafo": "TD-2 GI Bukit Asam",
+        "gi": "Bukit Asam"
+    },
+    {
+        "id": 326,
+        "nama": "MARS",
+        "trafo": "TD-2 GI Gunung Megang",
+        "gi": "Gunung Megang"
+    },
+    {
+        "id": 327,
+        "nama": "JUPITER",
+        "trafo": "TD-2 GI Gunung Megang",
+        "gi": "Gunung Megang"
+    },
+    {
+        "id": 328,
+        "nama": "EXPRESS 1",
+        "trafo": "TD-1 GI Baturaja",
+        "gi": "Baturaja"
+    },
+    {
+        "id": 329,
+        "nama": "ZAMRUD",
+        "trafo": "TD-1 GI Baturaja",
+        "gi": "Baturaja"
+    },
+    {
+        "id": 330,
+        "nama": "BAIDURI",
+        "trafo": "TD-1 GI Baturaja",
+        "gi": "Baturaja"
+    },
+    {
+        "id": 331,
+        "nama": "PERMATA",
+        "trafo": "TD-1 GI Baturaja",
+        "gi": "Baturaja"
+    },
+    {
+        "id": 332,
+        "nama": "EXPRESS 2",
+        "trafo": "TD-1 GI Baturaja",
+        "gi": "Baturaja"
+    },
+    {
+        "id": 333,
+        "nama": "INTAN",
+        "trafo": "TD-2 GI Baturaja",
+        "gi": "Baturaja"
+    },
+    {
+        "id": 334,
+        "nama": "KRISTAL",
+        "trafo": "TD-2 GI Baturaja",
+        "gi": "Baturaja"
+    },
+    {
+        "id": 335,
+        "nama": "GIOK",
+        "trafo": "TD-3 GI Baturaja",
+        "gi": "Baturaja"
+    },
+    {
+        "id": 336,
+        "nama": "DELIMA",
+        "trafo": "TD-3 GI Baturaja",
+        "gi": "Baturaja"
+    },
+    {
+        "id": 337,
+        "nama": "PIRUS",
+        "trafo": "TD-3 GI Baturaja",
+        "gi": "Baturaja"
+    },
+    {
+        "id": 338,
+        "nama": "DOKTOR",
+        "trafo": "TD-1 GI Martapura",
+        "gi": "Martapura"
+    },
+    {
+        "id": 339,
+        "nama": "PROFESOR",
+        "trafo": "TD-1 GI Martapura",
+        "gi": "Martapura"
+    },
+    {
+        "id": 340,
+        "nama": "INSINYUR",
+        "trafo": "TD-1 GI Martapura",
+        "gi": "Martapura"
+    },
+    {
+        "id": 341,
+        "nama": "SARJANA",
+        "trafo": "TD-1 GI Martapura",
+        "gi": "Martapura"
+    },
+    {
+        "id": 342,
+        "nama": "DOSEN",
+        "trafo": "TD-1 GI Martapura",
+        "gi": "Martapura"
+    },
+    {
+        "id": 343,
+        "nama": "DEKAN",
+        "trafo": "TD-1 GI Martapura",
+        "gi": "Martapura"
+    },
+    {
+        "id": 344,
+        "nama": "JERMAN",
+        "trafo": "TD-1 GI Muara Dua",
+        "gi": "Muara Dua"
+    },
+    {
+        "id": 345,
+        "nama": "SPANYOL",
+        "trafo": "TD-1 GI Muara Dua",
+        "gi": "Muara Dua"
+    },
+    {
+        "id": 346,
+        "nama": "BELANDA",
+        "trafo": "TD-1 GI Muara Dua",
+        "gi": "Muara Dua"
+    },
+    {
+        "id": 347,
+        "nama": "CEKO",
+        "trafo": "TD-1 GI Muara Dua",
+        "gi": "Muara Dua"
+    },
+    {
+        "id": 348,
+        "nama": "RUSIA",
+        "trafo": "TD-1 GI Muara Dua",
+        "gi": "Muara Dua"
+    },
+    {
+        "id": 349,
+        "nama": "UKRAINA",
+        "trafo": "TD-1 GI Muara Dua",
+        "gi": "Muara Dua"
+    },
+    {
+        "id": 350,
+        "nama": "PADI",
+        "trafo": "TD-1 GI Lumut Balai",
+        "gi": "Lumut Balai"
+    },
+    {
+        "id": 351,
+        "nama": "MELUKUT",
+        "trafo": "TD-1 GI Empat Lawang",
+        "gi": "Empat Lawang"
+    },
+    {
+        "id": 352,
+        "nama": "BAWOR",
+        "trafo": "TD-1 GI Empat Lawang",
+        "gi": "Empat Lawang"
+    },
+    {
+        "id": 353,
+        "nama": "DURI HITAM",
+        "trafo": "TD-1 GI Empat Lawang",
+        "gi": "Empat Lawang"
+    },
+    {
+        "id": 354,
+        "nama": "MONTONG",
+        "trafo": "TD-1 GI Empat Lawang",
+        "gi": "Empat Lawang"
+    },
+    {
+        "id": 355,
+        "nama": "ORION",
+        "trafo": "TD-1 GI Gunung Megang",
+        "gi": "Gunung Megang"
+    },
+    {
+        "id": 356,
+        "nama": "VENUS",
+        "trafo": "TD-1 GI Gunung Megang",
+        "gi": "Gunung Megang"
+    },
+    {
+        "id": 357,
+        "nama": "PLUTO",
+        "trafo": "TD-2 GI Gunung Megang",
+        "gi": "Gunung Megang"
+    },
+    {
+        "id": 358,
+        "nama": "VOLLY",
+        "trafo": "TD-1 GI Lubuk Linggau",
+        "gi": "Lubuk Linggau"
+    },
+    {
+        "id": 359,
+        "nama": "BOWLING",
+        "trafo": "TD-1 GI Lubuk Linggau",
+        "gi": "Lubuk Linggau"
+    },
+    {
+        "id": 360,
+        "nama": "HOKI",
+        "trafo": "TD-1 GI Lubuk Linggau",
+        "gi": "Lubuk Linggau"
+    },
+    {
+        "id": 361,
+        "nama": "BASEBALL",
+        "trafo": "TD-2 GI Lubuk Linggau",
+        "gi": "Lubuk Linggau"
+    },
+    {
+        "id": 362,
+        "nama": "FUTSAL",
+        "trafo": "TD-2 GI Lubuk Linggau",
+        "gi": "Lubuk Linggau"
+    },
+    {
+        "id": 363,
+        "nama": "KASTI",
+        "trafo": "TD-2 GI Lubuk Linggau",
+        "gi": "Lubuk Linggau"
+    },
+    {
+        "id": 364,
+        "nama": "TAKRAW",
+        "trafo": "TD-3 GI Lubuk Linggau",
+        "gi": "Lubuk Linggau"
+    },
+    {
+        "id": 365,
+        "nama": "PINGPONG",
+        "trafo": "TD-2 GI Lubuk Linggau",
+        "gi": "Lubuk Linggau"
+    },
+    {
+        "id": 366,
+        "nama": "TENNIS",
+        "trafo": "TD-3 GI Lubuk Linggau",
+        "gi": "Lubuk Linggau"
+    },
+    {
+        "id": 367,
+        "nama": "BADMINTON",
+        "trafo": "TD-3 GI Lubuk Linggau",
+        "gi": "Lubuk Linggau"
+    },
+    {
+        "id": 368,
+        "nama": "GOLF",
+        "trafo": "TD-3 GI Lubuk Linggau",
+        "gi": "Lubuk Linggau"
+    },
+    {
+        "id": 369,
+        "nama": "BASKET",
+        "trafo": "TD-3 GI Lubuk Linggau",
+        "gi": "Lubuk Linggau"
+    },
+    {
+        "id": 370,
+        "nama": "BILLIARD",
+        "trafo": "TD-3 GI Lubuk Linggau",
+        "gi": "Lubuk Linggau"
+    },
+    {
+        "id": 371,
+        "nama": "KOMET",
+        "trafo": "TD-3 GI Pagaralam",
+        "gi": "Pagaralam"
+    },
+    {
+        "id": 372,
+        "nama": "BULAN",
+        "trafo": "TD-3 GI Pagaralam",
+        "gi": "Pagaralam"
+    },
+    {
+        "id": 373,
+        "nama": "KERETA",
+        "trafo": "TD-1 GI Pendopo",
+        "gi": "Pendopo"
+    },
+    {
+        "id": 374,
+        "nama": "SEPEDA",
+        "trafo": "TD-1 GI Pendopo",
+        "gi": "Pendopo"
+    },
+    {
+        "id": 375,
+        "nama": "MOTOR",
+        "trafo": "TD-1 GI Pendopo",
+        "gi": "Pendopo"
+    },
+    {
+        "id": 376,
+        "nama": "MOBIL",
+        "trafo": "TD-1 GI Pendopo",
+        "gi": "Pendopo"
+    },
+    {
+        "id": 377,
+        "nama": "KAPAL",
+        "trafo": "TD-1 GI Pendopo",
+        "gi": "Pendopo"
+    },
+    {
+        "id": 378,
+        "nama": "PESAWAT",
+        "trafo": "TD-1 GI Pendopo",
+        "gi": "Pendopo"
+    },
+    {
+        "id": 379,
+        "nama": "BUS",
+        "trafo": "TD-1 GI Pendopo",
+        "gi": "Pendopo"
+    },
+    {
+        "id": 380,
+        "nama": "JET",
+        "trafo": "TD-1 GI Pendopo",
+        "gi": "Pendopo"
+    },
+    {
+        "id": 381,
+        "nama": "EDISON",
+        "trafo": "TD-1 GI Sarolangun",
+        "gi": "Sarolangun"
+    },
+    {
+        "id": 382,
+        "nama": "RATU SAMBAN",
+        "trafo": "TD-1 GI Sukamerindu",
+        "gi": "Sukamerindu"
+    },
+    {
+        "id": 383,
+        "nama": "TABOT",
+        "trafo": "TD-1 GI Sukamerindu",
+        "gi": "Sukamerindu"
+    },
+    {
+        "id": 384,
+        "nama": "PANORAMA",
+        "trafo": "TD-1 GI Sukamerindu",
+        "gi": "Sukamerindu"
+    },
+    {
+        "id": 385,
+        "nama": "PLN",
+        "trafo": "TD-2 GI Sukamerindu",
+        "gi": "Sukamerindu"
+    },
+    {
+        "id": 386,
+        "nama": "UNIB",
+        "trafo": "TD-2 GI Sukamerindu",
+        "gi": "Sukamerindu"
+    },
+    {
+        "id": 387,
+        "nama": "GOR",
+        "trafo": "TD-2 GI Sukamerindu",
+        "gi": "Sukamerindu"
+    },
+    {
+        "id": 388,
+        "nama": "ARGA MAKMUR",
+        "trafo": "TD-2 GI Sukamerindu",
+        "gi": "Sukamerindu"
+    },
+    {
+        "id": 389,
+        "nama": "TELAGA DEWA",
+        "trafo": "TD-2 GI Sukamerindu",
+        "gi": "Sukamerindu"
+    },
+    {
+        "id": 390,
+        "nama": "BENTENG",
+        "trafo": "TD-3 GI Sukamerindu",
+        "gi": "Sukamerindu"
+    },
+    {
+        "id": 391,
+        "nama": "HORIZON",
+        "trafo": "TD-3 GI Sukamerindu",
+        "gi": "Sukamerindu"
+    },
+    {
+        "id": 392,
+        "nama": "BENTIRING",
+        "trafo": "TD-3 GI Sukamerindu",
+        "gi": "Sukamerindu"
+    },
+    {
+        "id": 393,
+        "nama": "BASUKI RAHMAT",
+        "trafo": "TD-3 GI Sukamerindu",
+        "gi": "Sukamerindu"
+    },
+    {
+        "id": 394,
+        "nama": "KEMBANG SERI",
+        "trafo": "TD-3 GI Sukamerindu",
+        "gi": "Sukamerindu"
+    },
+    {
+        "id": 395,
+        "nama": "EXPRESS PULAU BAAI",
+        "trafo": "TD-3 GI Sukamerindu",
+        "gi": "Sukamerindu"
+    },
+    {
+        "id": 396,
+        "nama": "TAMBAK UDANG",
+        "trafo": "TD-3 GI Sukamerindu",
+        "gi": "Sukamerindu"
+    },
+    {
+        "id": 397,
+        "nama": "KAPTEN",
+        "trafo": "TD-1 GI Pekalongan",
+        "gi": "Pekalongan"
+    },
+    {
+        "id": 398,
+        "nama": "KOLONEL",
+        "trafo": "TD-1 GI Pekalongan",
+        "gi": "Pekalongan"
+    },
+    {
+        "id": 399,
+        "nama": "MAYOR",
+        "trafo": "TD-3 GI Pekalongan",
+        "gi": "Pekalongan"
+    },
+    {
+        "id": 400,
+        "nama": "SERSAN",
+        "trafo": "TD-1 GI Pekalongan",
+        "gi": "Pekalongan"
+    },
+    {
+        "id": 401,
+        "nama": "JENDRAL",
+        "trafo": "TD-1 GI Pekalongan",
+        "gi": "Pekalongan"
+    },
+    {
+        "id": 402,
+        "nama": "LETNAN",
+        "trafo": "TD-3 GI Pekalongan",
+        "gi": "Pekalongan"
+    },
+    {
+        "id": 403,
+        "nama": "KOPRAL",
+        "trafo": "TD-3 GI Pekalongan",
+        "gi": "Pekalongan"
+    },
+    {
+        "id": 404,
+        "nama": "MARINIR",
+        "trafo": "TD-2 GI Tes",
+        "gi": "Tes"
+    },
+    {
+        "id": 405,
+        "nama": "KOSTRAD",
+        "trafo": "TD-2 GI Tes",
+        "gi": "Tes"
+    },
+    {
+        "id": 406,
+        "nama": "RAIDER",
+        "trafo": "TD-2 GI Tes",
+        "gi": "Tes"
+    },
+    {
+        "id": 407,
+        "nama": "KOPASSUS",
+        "trafo": "TD-2 GI Tes",
+        "gi": "Tes"
+    },
+    {
+        "id": 408,
+        "nama": "RAFLESIA",
+        "trafo": "TD-1 GI Manna",
+        "gi": "Manna"
+    },
+    {
+        "id": 409,
+        "nama": "SEKUNYIT",
+        "trafo": "TD-1 GI Manna",
+        "gi": "Manna"
+    },
+    {
+        "id": 410,
+        "nama": "AMAZON",
+        "trafo": "TD-1 GI Manna",
+        "gi": "Manna"
+    },
+    {
+        "id": 411,
+        "nama": "LAGUNA",
+        "trafo": "TD-2 GI Manna",
+        "gi": "Manna"
+    },
+    {
+        "id": 412,
+        "nama": "GURITA",
+        "trafo": "TD-2 GI Manna",
+        "gi": "Manna"
+    },
+    {
+        "id": 413,
+        "nama": "EXPRESS SELUMA",
+        "trafo": "TD-2 GI Manna",
+        "gi": "Manna"
+    },
+    {
+        "id": 414,
+        "nama": "SEKUNDANG",
+        "trafo": "TD-1 GI Manna",
+        "gi": "Manna"
+    },
+    {
+        "id": 415,
+        "nama": "BARAKUDA",
+        "trafo": "TD-1 GI Pulau Baai",
+        "gi": "Pulau Baai"
+    },
+    {
+        "id": 416,
+        "nama": "KERAPU",
+        "trafo": "TD-1 GI Pulau Baai",
+        "gi": "Pulau Baai"
+    },
+    {
+        "id": 417,
+        "nama": "KAKAP",
+        "trafo": "TD-1 GI Pulau Baai",
+        "gi": "Pulau Baai"
+    },
+    {
+        "id": 418,
+        "nama": "PAUS",
+        "trafo": "TD-1 GI Pulau Baai",
+        "gi": "Pulau Baai"
+    },
+    {
+        "id": 419,
+        "nama": "TODAK",
+        "trafo": "TD-1 GI Pulau Baai",
+        "gi": "Pulau Baai"
+    },
+    {
+        "id": 420,
+        "nama": "PENYU",
+        "trafo": "TD-1 GI Pulau Baai",
+        "gi": "Pulau Baai"
+    },
+    {
+        "id": 421,
+        "nama": "SALMON",
+        "trafo": "TD-1 GI Pulau Baai",
+        "gi": "Pulau Baai"
+    },
+    {
+        "id": 422,
+        "nama": "LAYARAN",
+        "trafo": "TD-2 GI Pulau Baai",
+        "gi": "Pulau Baai"
+    },
+    {
+        "id": 423,
+        "nama": "LOBSTER",
+        "trafo": "TD-2 GI Pulau Baai",
+        "gi": "Pulau Baai"
+    },
+    {
+        "id": 424,
+        "nama": "BELEDANG",
+        "trafo": "TD-2 GI Pulau Baai",
+        "gi": "Pulau Baai"
+    },
+    {
+        "id": 425,
+        "nama": "BARONANG",
+        "trafo": "TD-2 GI Pulau Baai",
+        "gi": "Pulau Baai"
+    },
+    {
+        "id": 426,
+        "nama": "TUNA",
+        "trafo": "TD-2 GI Pulau Baai",
+        "gi": "Pulau Baai"
+    },
+    {
+        "id": 427,
+        "nama": "PERKINS",
+        "trafo": "TD-1 GI Mukomuko",
+        "gi": "Mukomuko"
+    },
+    {
+        "id": 428,
+        "nama": "WARTSILA",
+        "trafo": "TD-1 GI Mukomuko",
+        "gi": "Mukomuko"
+    },
+    {
+        "id": 429,
+        "nama": "YANMAR",
+        "trafo": "TD-1 GI Mukomuko",
+        "gi": "Mukomuko"
+    },
+    {
+        "id": 430,
+        "nama": "CATERPILLAR",
+        "trafo": "TD-1 GI Mukomuko",
+        "gi": "Mukomuko"
+    },
+    {
+        "id": 431,
+        "nama": "KINCE",
+        "trafo": "TD-1 GI Bintuhan",
+        "gi": "Bintuhan"
+    },
+    {
+        "id": 432,
+        "nama": "BAGARYU",
+        "trafo": "TD-1 GI Bintuhan",
+        "gi": "Bintuhan"
+    },
+    {
+        "id": 433,
+        "nama": "LOTEK",
+        "trafo": "TD-1 GI Bintuhan",
+        "gi": "Bintuhan"
+    },
+    {
+        "id": 434,
+        "nama": "SELIMPUK",
+        "trafo": "TD-1 GI Bintuhan",
+        "gi": "Bintuhan"
+    },
+    {
+        "id": 435,
+        "nama": "PENDAP",
+        "trafo": "TD-1 GI Bintuhan",
+        "gi": "Bintuhan"
+    },
+    {
+        "id": 436,
+        "nama": "GELAMAI",
+        "trafo": "TD-1 GI Bintuhan",
+        "gi": "Bintuhan"
+    },
+    {
+        "id": 437,
+        "nama": "LEBANON",
+        "trafo": "TD-1 GI Argamakmur",
+        "gi": "Argamakmur"
+    },
+    {
+        "id": 438,
+        "nama": "KUWAIT",
+        "trafo": "TD-1 GI Argamakmur",
+        "gi": "Argamakmur"
+    },
+    {
+        "id": 439,
+        "nama": "MESIR",
+        "trafo": "TD-1 GI Argamakmur",
+        "gi": "Argamakmur"
+    },
+    {
+        "id": 440,
+        "nama": "BAHRAIN",
+        "trafo": "TD-1 GI Argamakmur",
+        "gi": "Argamakmur"
+    },
+    {
+        "id": 441,
+        "nama": "JATI",
+        "trafo": "TD-1 GI Aur Duri",
+        "gi": "Aur Duri"
+    },
+    {
+        "id": 442,
+        "nama": "KULIM",
+        "trafo": "TD-1 GI Aur Duri",
+        "gi": "Aur Duri"
+    },
+    {
+        "id": 443,
+        "nama": "BAKAU",
+        "trafo": "TD-2 GI Aur Duri",
+        "gi": "Aur Duri"
+    },
+    {
+        "id": 444,
+        "nama": "BULIAN",
+        "trafo": "TD-2 GI Aur Duri",
+        "gi": "Aur Duri"
+    },
+    {
+        "id": 445,
+        "nama": "ANDALAS",
+        "trafo": "TD-2 GI Aur Duri",
+        "gi": "Aur Duri"
+    },
+    {
+        "id": 446,
+        "nama": "BEREMBANG",
+        "trafo": "TD-3 GI Aur Duri",
+        "gi": "Aur Duri"
+    },
+    {
+        "id": 447,
+        "nama": "EKALIPTUS",
+        "trafo": "TD-3 GI Aur Duri",
+        "gi": "Aur Duri"
+    },
+    {
+        "id": 448,
+        "nama": "SENGON",
+        "trafo": "TD-3 GI Aur Duri",
+        "gi": "Aur Duri"
+    },
+    {
+        "id": 449,
+        "nama": "KAYU ARO",
+        "trafo": "TD-3 GI Aur Duri",
+        "gi": "Aur Duri"
+    },
+    {
+        "id": 450,
+        "nama": "RAMIN",
+        "trafo": "TD-3 GI Aur Duri",
+        "gi": "Aur Duri"
+    },
+    {
+        "id": 451,
+        "nama": "MADRID",
+        "trafo": "TD-1 GI KUALA TUNGKAL",
+        "gi": "KUALA TUNGKAL"
+    },
+    {
+        "id": 452,
+        "nama": "MILAN",
+        "trafo": "TD-1 GI KUALA TUNGKAL",
+        "gi": "KUALA TUNGKAL"
+    },
+    {
+        "id": 453,
+        "nama": "BARCELONA",
+        "trafo": "TD-1 GI KUALA TUNGKAL",
+        "gi": "KUALA TUNGKAL"
+    },
+    {
+        "id": 454,
+        "nama": "NAPOLI",
+        "trafo": "TD-1 GI KUALA TUNGKAL",
+        "gi": "KUALA TUNGKAL"
+    },
+    {
+        "id": 455,
+        "nama": "MALAPARI",
+        "trafo": "TD-1 GI Muara Bulian",
+        "gi": "Muara Bulian"
+    },
+    {
+        "id": 456,
+        "nama": "PUNAK",
+        "trafo": "TD-2 GI Muara Bulian",
+        "gi": "Muara Bulian"
+    },
+    {
+        "id": 457,
+        "nama": "RENGAS",
+        "trafo": "TD-2 GI Muara Bulian",
+        "gi": "Muara Bulian"
+    },
+    {
+        "id": 458,
+        "nama": "KRUING",
+        "trafo": "TD-2 GI Muara Bulian",
+        "gi": "Muara Bulian"
+    },
+    {
+        "id": 459,
+        "nama": "MANGGROVE",
+        "trafo": "TD-2 GI Muara Bulian",
+        "gi": "Muara Bulian"
+    },
+    {
+        "id": 460,
+        "nama": "KERANJI",
+        "trafo": "TD-2 GI Muara Bulian",
+        "gi": "Muara Bulian"
+    },
+    {
+        "id": 461,
+        "nama": "GABUS",
+        "trafo": "TD-1 GI Muara Sabak",
+        "gi": "Muara Sabak"
+    },
+    {
+        "id": 462,
+        "nama": "PATIN",
+        "trafo": "TD-1 GI Muara Sabak",
+        "gi": "Muara Sabak"
+    },
+    {
+        "id": 463,
+        "nama": "SEPAT",
+        "trafo": "TD-1 GI Muara Sabak",
+        "gi": "Muara Sabak"
+    },
+    {
+        "id": 464,
+        "nama": "BAWAL",
+        "trafo": "TD-1 GI Muara Sabak",
+        "gi": "Muara Sabak"
+    },
+    {
+        "id": 465,
+        "nama": "BETOK",
+        "trafo": "TD-2 GI Muara Sabak",
+        "gi": "Muara Sabak"
+    },
+    {
+        "id": 466,
+        "nama": "TOMAN",
+        "trafo": "TD-2 GI Muara Sabak",
+        "gi": "Muara Sabak"
+    },
+    {
+        "id": 467,
+        "nama": "NILAM",
+        "trafo": "TD-1 GI New Aur Duri",
+        "gi": "New Aur Duri"
+    },
+    {
+        "id": 468,
+        "nama": "SIRIH",
+        "trafo": "TD-1 GI New Aur Duri",
+        "gi": "New Aur Duri"
+    },
+    {
+        "id": 469,
+        "nama": "SENGGANI",
+        "trafo": "TD-1 GI New Aur Duri",
+        "gi": "New Aur Duri"
+    },
+    {
+        "id": 470,
+        "nama": "CINCAU",
+        "trafo": "TD-1 GI New Aur Duri",
+        "gi": "New Aur Duri"
+    },
+    {
+        "id": 471,
+        "nama": "LECI",
+        "trafo": "TD-1 GI Payo Selincah",
+        "gi": "Payo Selincah"
+    },
+    {
+        "id": 472,
+        "nama": "KATES",
+        "trafo": "TD-1 GI Payo Selincah",
+        "gi": "Payo Selincah"
+    },
+    {
+        "id": 473,
+        "nama": "POKAT",
+        "trafo": "TD-1 GI Payo Selincah",
+        "gi": "Payo Selincah"
+    },
+    {
+        "id": 474,
+        "nama": "KOKOA",
+        "trafo": "TD-1 GI Payo Selincah",
+        "gi": "Payo Selincah"
+    },
+    {
+        "id": 475,
+        "nama": "DUKU",
+        "trafo": "TD-2 GI Payo Selincah",
+        "gi": "Payo Selincah"
+    },
+    {
+        "id": 476,
+        "nama": "KAKTUS",
+        "trafo": "TD-2 GI Payo Selincah",
+        "gi": "Payo Selincah"
+    },
+    {
+        "id": 477,
+        "nama": "SAWO",
+        "trafo": "TD-2 GI Payo Selincah",
+        "gi": "Payo Selincah"
+    },
+    {
+        "id": 478,
+        "nama": "NANAS",
+        "trafo": "TD-2 GI Payo Selincah",
+        "gi": "Payo Selincah"
+    },
+    {
+        "id": 479,
+        "nama": "BETUAH",
+        "trafo": "TD-1 GI Pelabuhan Dagang",
+        "gi": "Pelabuhan Dagang"
+    },
+    {
+        "id": 480,
+        "nama": "KETAPANG",
+        "trafo": "TD-3 GI Aur Duri",
+        "gi": "Aur Duri"
+    },
+    {
+        "id": 481,
+        "nama": "RATUMAS",
+        "trafo": "TD-1 GI Pelabuhan Dagang",
+        "gi": "Pelabuhan Dagang"
+    },
+    {
+        "id": 482,
+        "nama": "NINGRAT",
+        "trafo": "TD-1 GI Pelabuhan Dagang",
+        "gi": "Pelabuhan Dagang"
+    },
+    {
+        "id": 483,
+        "nama": "WANGSA",
+        "trafo": "TD-1 GI Pelabuhan Dagang",
+        "gi": "Pelabuhan Dagang"
+    },
+    {
+        "id": 484,
+        "nama": "JELUTUNG",
+        "trafo": "TD-3 GI Aur Duri",
+        "gi": "Aur Duri"
+    },
+    {
+        "id": 485,
+        "nama": "DAMAR",
+        "trafo": "TD-3 GI Aur Duri",
+        "gi": "Aur Duri"
+    },
+    {
+        "id": 486,
+        "nama": "MELINJO",
+        "trafo": "TD-3 GI Aur Duri",
+        "gi": "Aur Duri"
+    },
+    {
+        "id": 487,
+        "nama": "ATLETICO",
+        "trafo": "TD-1 GI KUALA TUNGKAL",
+        "gi": "KUALA TUNGKAL"
+    },
+    {
+        "id": 488,
+        "nama": "ANGSANA",
+        "trafo": "TD-1 GI Muara Bulian",
+        "gi": "Muara Bulian"
+    },
+    {
+        "id": 489,
+        "nama": "MERBAU",
+        "trafo": "TD-1 GI Muara Bulian",
+        "gi": "Muara Bulian"
+    },
+    {
+        "id": 490,
+        "nama": "CIPLUKAN",
+        "trafo": "TD-1 GI New Aur Duri",
+        "gi": "New Aur Duri"
+    },
+    {
+        "id": 491,
+        "nama": "KAPULAGA",
+        "trafo": "TD-1 GI New Aur Duri",
+        "gi": "New Aur Duri"
+    },
+    {
+        "id": 492,
+        "nama": "NANGKA",
+        "trafo": "TD-1 GI Payo Selincah",
+        "gi": "Payo Selincah"
+    },
+    {
+        "id": 493,
+        "nama": "ANGGREK",
+        "trafo": "TD-1 GI Payo Selincah",
+        "gi": "Payo Selincah"
+    },
+    {
+        "id": 494,
+        "nama": "AGATIS",
+        "trafo": "TD-1 GI Payo Selincah",
+        "gi": "Payo Selincah"
+    },
+    {
+        "id": 495,
+        "nama": "SUKUN",
+        "trafo": "TD-1 GI Payo Selincah",
+        "gi": "Payo Selincah"
+    },
+    {
+        "id": 496,
+        "nama": "JAMBU",
+        "trafo": "TD-1 GI Payo Selincah",
+        "gi": "Payo Selincah"
+    },
+    {
+        "id": 497,
+        "nama": "DAHLIA",
+        "trafo": "TD-1 GI Payo Selincah",
+        "gi": "Payo Selincah"
+    },
+    {
+        "id": 498,
+        "nama": "KELAPA",
+        "trafo": "TD-2 GI Payo Selincah",
+        "gi": "Payo Selincah"
+    },
+    {
+        "id": 499,
+        "nama": "MANGGIS",
+        "trafo": "TD-2 GI Payo Selincah",
+        "gi": "Payo Selincah"
+    },
+    {
+        "id": 500,
+        "nama": "PISANG",
+        "trafo": "TD-2 GI Payo Selincah",
+        "gi": "Payo Selincah"
+    },
+    {
+        "id": 501,
+        "nama": "TASBIH",
+        "trafo": "TD-2 GI Payo Selincah",
+        "gi": "Payo Selincah"
+    },
+    {
+        "id": 502,
+        "nama": "MAHLIGAI",
+        "trafo": "TD-1 GI Pelabuhan Dagang",
+        "gi": "Pelabuhan Dagang"
+    },
+    {
+        "id": 503,
+        "nama": "LAVENDER",
+        "trafo": "TD-1 GI Sei Gelam",
+        "gi": "Sei Gelam"
+    },
+    {
+        "id": 504,
+        "nama": "PALEM",
+        "trafo": "TD-1 GI Sei Gelam",
+        "gi": "Sei Gelam"
+    },
+    {
+        "id": 505,
+        "nama": "CEMARA",
+        "trafo": "TD-2 GI Sei Gelam",
+        "gi": "Sei Gelam"
+    },
+    {
+        "id": 506,
+        "nama": "MAHONI",
+        "trafo": "TD-1 GI Sei Gelam",
+        "gi": "Sei Gelam"
+    },
+    {
+        "id": 507,
+        "nama": "KAYU PUTIH",
+        "trafo": "TD-2 GI Sei Gelam",
+        "gi": "Sei Gelam"
+    },
+    {
+        "id": 508,
+        "nama": "KECAPI",
+        "trafo": "TD-2 GI Sei Gelam",
+        "gi": "Sei Gelam"
+    },
+    {
+        "id": 509,
+        "nama": "EBONI",
+        "trafo": "TD-2 GI Sei Gelam",
+        "gi": "Sei Gelam"
+    },
+    {
+        "id": 510,
+        "nama": "ALBA",
+        "trafo": "TD-2 GI Sei Gelam",
+        "gi": "Sei Gelam"
+    },
+    {
+        "id": 511,
+        "nama": "JOHAR",
+        "trafo": "TD-1 GI Sei Gelam",
+        "gi": "Sei Gelam"
+    },
+    {
+        "id": 512,
+        "nama": "MICROSOFT",
+        "trafo": "TD-1 GI Muara Bungo",
+        "gi": "Muara Bungo"
+    },
+    {
+        "id": 513,
+        "nama": "ANDROID",
+        "trafo": "TD-1 GI Muara Bungo",
+        "gi": "Muara Bungo"
+    },
+    {
+        "id": 514,
+        "nama": "LINUX",
+        "trafo": "TD-1 GI Muara Bungo",
+        "gi": "Muara Bungo"
+    },
+    {
+        "id": 515,
+        "nama": "SIMBIAN",
+        "trafo": "TD-1 GI Muara Bungo",
+        "gi": "Muara Bungo"
+    },
+    {
+        "id": 516,
+        "nama": "PINANG",
+        "trafo": "TD-2 GI Muara Bungo",
+        "gi": "Muara Bungo"
+    },
+    {
+        "id": 517,
+        "nama": "MOZILLA",
+        "trafo": "TD-2 GI Muara Bungo",
+        "gi": "Muara Bungo"
+    },
+    {
+        "id": 518,
+        "nama": "OPERA",
+        "trafo": "TD-3 GI Muara Bungo",
+        "gi": "Muara Bungo"
+    },
+    {
+        "id": 519,
+        "nama": "FLOCK",
+        "trafo": "TD-3 GI Muara Bungo",
+        "gi": "Muara Bungo"
+    },
+    {
+        "id": 520,
+        "nama": "AMAYA",
+        "trafo": "TD-3 GI Muara Bungo",
+        "gi": "Muara Bungo"
+    },
+    {
+        "id": 521,
+        "nama": "CHROME",
+        "trafo": "TD-3 GI Muara Bungo",
+        "gi": "Muara Bungo"
+    },
+    {
+        "id": 522,
+        "nama": "AVANT",
+        "trafo": "TD-3 GI Muara Bungo",
+        "gi": "Muara Bungo"
+    },
+    {
+        "id": 523,
+        "nama": "MANGGA",
+        "trafo": "TD-1 GI Bangko",
+        "gi": "Bangko"
+    },
+    {
+        "id": 524,
+        "nama": "MELON",
+        "trafo": "TD-1 GI Bangko",
+        "gi": "Bangko"
+    },
+    {
+        "id": 525,
+        "nama": "ASTERIX",
+        "trafo": "TD-1 GI Bangko",
+        "gi": "Bangko"
+    },
+    {
+        "id": 526,
+        "nama": "STROBERI",
+        "trafo": "TD-2 GI Bangko",
+        "gi": "Bangko"
+    },
+    {
+        "id": 527,
+        "nama": "PERSIK",
+        "trafo": "TD-2 GI Bangko",
+        "gi": "Bangko"
+    },
+    {
+        "id": 528,
+        "nama": "SEMANGKA",
+        "trafo": "TD-2 GI Bangko",
+        "gi": "Bangko"
+    },
+    {
+        "id": 529,
+        "nama": "MARKISA",
+        "trafo": "TD-2 GI Bangko",
+        "gi": "Bangko"
+    },
+    {
+        "id": 530,
+        "nama": "OBELIX",
+        "trafo": "TD-2 GI Bangko",
+        "gi": "Bangko"
+    },
+    {
+        "id": 531,
+        "nama": "SEKATO",
+        "trafo": "TD-1 GI Muara Tebo",
+        "gi": "Muara Tebo"
+    },
+    {
+        "id": 532,
+        "nama": "RANGGUK",
+        "trafo": "TD-1 GI Muara Tebo",
+        "gi": "Muara Tebo"
+    },
+    {
+        "id": 533,
+        "nama": "RENTAK",
+        "trafo": "TD-1 GI Muara Tebo",
+        "gi": "Muara Tebo"
+    },
+    {
+        "id": 534,
+        "nama": "SERENGKUH",
+        "trafo": "TD-1 GI Muara Tebo",
+        "gi": "Muara Tebo"
+    },
+    {
+        "id": 535,
+        "nama": "INAI",
+        "trafo": "TD-1 GI Muara Tebo",
+        "gi": "Muara Tebo"
+    },
+    {
+        "id": 536,
+        "nama": "KISAN",
+        "trafo": "TD-1 GI Muara Tebo",
+        "gi": "Muara Tebo"
+    },
+    {
+        "id": 537,
+        "nama": "FARADAY",
+        "trafo": "TD-1 GI Sarolangun",
+        "gi": "Sarolangun"
+    },
+    {
+        "id": 538,
+        "nama": "NEWTON",
+        "trafo": "TD-1 GI Sarolangun",
+        "gi": "Sarolangun"
+    },
+    {
+        "id": 539,
+        "nama": "VOLTA",
+        "trafo": "TD-1 GI Sarolangun",
+        "gi": "Sarolangun"
+    },
+    {
+        "id": 540,
+        "nama": "KIRCHOFF",
+        "trafo": "TD-1 GI Sarolangun",
+        "gi": "Sarolangun"
+    },
+    {
+        "id": 541,
+        "nama": "KERSIK TUO",
+        "trafo": "TD-1 GI Sei Penuh",
+        "gi": "Sei Penuh"
+    },
+    {
+        "id": 542,
+        "nama": "SEMURUP",
+        "trafo": "TD-1 GI Sei Penuh",
+        "gi": "Sei Penuh"
+    },
+    {
+        "id": 543,
+        "nama": "KOTA",
+        "trafo": "TD-1 GI Sei Penuh",
+        "gi": "Sei Penuh"
+    },
+    {
+        "id": 544,
+        "nama": "MERDEKA",
+        "trafo": "TD-2 GI Sei Penuh",
+        "gi": "Sei Penuh"
+    },
+    {
+        "id": 545,
+        "nama": "AWAN",
+        "trafo": "TD-2 GI Sei Penuh",
+        "gi": "Sei Penuh"
+    },
+    {
+        "id": 546,
+        "nama": "EXPRESS MURADI",
+        "trafo": "TD-2 GI Sei Penuh",
+        "gi": "Sei Penuh"
+    },
+    {
+        "id": 547,
+        "nama": "DOLPHIN",
+        "trafo": "TD-1 GI Sungai Rumbai",
+        "gi": "Sungai Rumbai"
+    },
+    {
+        "id": 548,
+        "nama": "Belerang",
+        "trafo": "TD-2 GI Gandus",
+        "gi": "Gandus"
+    },
+    {
+        "id": 549,
+        "nama": "Topas",
+        "trafo": "TD-3 GI Baturaja",
+        "gi": "Baturaja"
+    },
+    {
+        "id": 550,
+        "nama": "JAGUNG",
+        "trafo": "TD-1 GI Lumut Balai",
+        "gi": "Lumut Balai"
+    }
+]
