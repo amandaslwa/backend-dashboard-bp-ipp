@@ -193,329 +193,6 @@ Route::get('/provinsi', function () {
     return response()->json($provinsi);
 });
 
-Route::get('/dashboard', function (Request $request) {
-
-    /*
-    |--------------------------------------------------------------------------
-    | TYPE / PERIODE
-    |--------------------------------------------------------------------------
-    |
-    | Default:
-    | /api/dashboard
-    | = all time
-    |
-    | Bulanan:
-    | /api/dashboard?type=bulanan&bulan=11&tahun=2026
-    |
-    */
-
-    $type = $request->input('type', 'all');
-
-    /*
-    |--------------------------------------------------------------------------
-    | VALIDASI TYPE
-    |--------------------------------------------------------------------------
-    */
-
-    if (!in_array($type, ['all', 'bulanan'])) {
-
-        return response()->json([
-            'message' => 'Type yang tersedia: all, bulanan'
-        ], 422);
-    }
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | FILTER PERIODE
-    |--------------------------------------------------------------------------
-    */
-
-    $startDate = null;
-    $endDate = null;
-
-    if ($type === 'bulanan') {
-
-        $bulan = $request->input('bulan');
-        $tahun = $request->input('tahun');
-
-        if (
-            !$bulan ||
-            !$tahun ||
-            !is_numeric($bulan) ||
-            !is_numeric($tahun) ||
-            (int) $bulan < 1 ||
-            (int) $bulan > 12
-        ) {
-
-            return response()->json([
-                'message' => 'Untuk type=bulanan, bulan dan tahun wajib diisi.'
-            ], 422);
-        }
-
-        try {
-
-            $date = \Carbon\Carbon::createFromDate(
-                (int) $tahun,
-                (int) $bulan,
-                1
-            );
-
-            $startDate = $date
-                ->copy()
-                ->startOfMonth()
-                ->toDateString();
-
-            $endDate = $date
-                ->copy()
-                ->endOfMonth()
-                ->toDateString();
-
-        } catch (\Throwable $e) {
-
-            return response()->json([
-                'message' => 'Bulan atau tahun tidak valid.'
-            ], 422);
-        }
-    }
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | TABEL PENYULANG
-    |--------------------------------------------------------------------------
-    |
-    | 1 penyulang = 1 baris
-    |
-    | BP Siang:
-    | MAX(arus) 06:00 - 17:59
-    |
-    | BP Malam:
-    | MAX(arus) 18:00 - 05:59
-    |
-    */
-
-    $query = DB::table('pengukuran')
-        ->join(
-            'penyulang',
-            'pengukuran.penyulang_id',
-            '=',
-            'penyulang.id'
-        )
-        ->join(
-            'trafo',
-            'penyulang.trafo_id',
-            '=',
-            'trafo.id'
-        )
-        ->join(
-            'gardu_induk',
-            'trafo.gardu_induk_id',
-            '=',
-            'gardu_induk.id'
-        )
-        ->join(
-            'ulp',
-            'penyulang.ulp_id',
-            '=',
-            'ulp.id'
-        )
-        ->join(
-            'unit_pelayanan',
-            'ulp.unit_pelayanan_id',
-            '=',
-            'unit_pelayanan.id'
-        );
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | FILTER TANGGAL
-    |--------------------------------------------------------------------------
-    */
-
-    if ($type === 'bulanan') {
-
-        $query->whereBetween(
-            'pengukuran.tanggal',
-            [$startDate, $endDate]
-        );
-    }
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | QUERY TABEL PENYULANG
-    |--------------------------------------------------------------------------
-    */
-
-    $rekapPenyulang = $query
-        ->selectRaw('
-            penyulang.id as penyulang_id,
-            penyulang.nama as nama,
-
-            trafo.id as trafo_id,
-            trafo.nama as trafo_nama,
-
-            gardu_induk.id as gardu_induk_id,
-            gardu_induk.nama as gardu_induk_nama,
-
-            ulp.id as ulp_id,
-            ulp.nama as ulp_nama,
-
-            unit_pelayanan.id as up3_id,
-            unit_pelayanan.nama as up3_nama,
-
-            MAX(
-                CASE
-                    WHEN pengukuran.jam >= "06:00:00"
-                     AND pengukuran.jam < "18:00:00"
-                    THEN pengukuran.arus
-                END
-            ) as bp_siang,
-
-            MAX(
-                CASE
-                    WHEN pengukuran.jam >= "18:00:00"
-                      OR pengukuran.jam < "06:00:00"
-                    THEN pengukuran.arus
-                END
-            ) as bp_malam
-        ')
-        ->groupBy(
-            'penyulang.id',
-            'penyulang.nama',
-
-            'trafo.id',
-            'trafo.nama',
-
-            'gardu_induk.id',
-            'gardu_induk.nama',
-
-            'ulp.id',
-            'ulp.nama',
-
-            'unit_pelayanan.id',
-            'unit_pelayanan.nama'
-        )
-        ->orderByDesc('bp_siang')
-        ->get()
-        ->map(function ($row) {
-
-            return [
-                'penyulang_id' => $row->penyulang_id,
-                'nama' => $row->nama,
-
-                'trafo_id' => $row->trafo_id,
-                'trafo_nama' => $row->trafo_nama,
-
-                'gardu_induk_id' => $row->gardu_induk_id,
-                'gardu_induk_nama' => $row->gardu_induk_nama,
-
-                'ulp_id' => $row->ulp_id,
-                'ulp_nama' => $row->ulp_nama,
-
-                'up3_id' => $row->up3_id,
-                'up3_nama' => $row->up3_nama,
-
-                'bp_siang' => (float) ($row->bp_siang ?? 0),
-                'bp_malam' => (float) ($row->bp_malam ?? 0),
-            ];
-        })
-        ->values();
-
-
-        $trendQuery = DB::table('pengukuran')
-    ->join(
-        'penyulang',
-        'pengukuran.penyulang_id',
-        '=',
-        'penyulang.id'
-    );
-
-    if ($type === 'bulanan') {
-        $trendQuery->whereBetween(
-            'pengukuran.tanggal',
-            [$startDate, $endDate]
-        );
-    }
-
-    $peakPenyulangPerHari = $trendQuery
-        ->selectRaw('
-            pengukuran.tanggal as tanggal,
-            penyulang.id as penyulang_id,
-
-            MAX(
-                CASE
-                    WHEN pengukuran.jam >= "06:00:00"
-                    AND pengukuran.jam < "18:00:00"
-                    THEN pengukuran.beban_mw
-                END
-            ) as peak_siang,
-
-            MAX(
-                CASE
-                    WHEN pengukuran.jam >= "18:00:00"
-                    OR pengukuran.jam < "06:00:00"
-                    THEN pengukuran.beban_mw
-                END
-            ) as peak_malam
-        ')
-        ->groupBy(
-            'pengukuran.tanggal',
-            'penyulang.id'
-        );
-
-    $trendHarian = DB::query()
-        ->fromSub(
-            $peakPenyulangPerHari,
-            'peak_penyulang'
-        )
-        ->selectRaw('
-            tanggal,
-            SUM(peak_siang) as siang,
-            SUM(peak_malam) as malam
-        ')
-        ->groupBy('tanggal')
-        ->orderBy('tanggal')
-        ->get()
-        ->map(function ($row) {
-            return [
-                'tanggal' => $row->tanggal,
-                'siang' => (float) ($row->siang ?? 0),
-                'malam' => (float) ($row->malam ?? 0),
-            ];
-        })
-        ->values();
-        
-    /*
-    |--------------------------------------------------------------------------
-    | RESPONSE
-    |--------------------------------------------------------------------------
-    */
-
-    return response()->json([
-        'type' => $type,
-
-        'periode' => $type === 'all'
-            ? [
-                'jenis' => 'all',
-                'tanggal_awal' => null,
-                'tanggal_akhir' => null,
-            ]
-            : [
-                'jenis' => 'bulanan',
-                'bulan' => (int) $request->bulan,
-                'tahun' => (int) $request->tahun,
-                'tanggal_awal' => $startDate,
-                'tanggal_akhir' => $endDate,
-            ],
-
-        'rekapPenyulang' => $rekapPenyulang,
-
-        'trendHarian' => $trendHarian,
-]);
-});
 
 Route::get('/dashboard/ringkasan', function (Request $request) {
 
@@ -530,6 +207,9 @@ Route::get('/dashboard/ringkasan', function (Request $request) {
     $garduIndukId = $request->input('gardu_induk_id');
     $trafoId      = $request->input('trafo_id');
     $penyulangId  = $request->input('penyulang_id');
+
+    $tanggalMulai   = $request->input('tanggal_mulai');
+    $tanggalSelesai = $request->input('tanggal_selesai');
 
     $adaDetailFilter =
         !empty($garduIndukId) ||
@@ -584,7 +264,9 @@ Route::get('/dashboard/ringkasan', function (Request $request) {
         $up3Id,
         $garduIndukId,
         $trafoId,
-        $penyulangId
+        $penyulangId,
+        $tanggalMulai,
+        $tanggalSelesai
     ) {
 
         if (!empty($provinsiId)) {
@@ -621,7 +303,21 @@ Route::get('/dashboard/ringkasan', function (Request $request) {
                 $penyulangId
             );
         }
+        if (!empty($tanggalMulai)) {
+            $query->whereDate(
+                'ds.tanggal',
+                '>=',
+                $tanggalMulai
+            );
+        }
 
+        if (!empty($tanggalSelesai)) {
+            $query->whereDate(
+                'ds.tanggal',
+                '<=',
+                $tanggalSelesai
+            );
+        }
         return $query;
     };
 
@@ -682,6 +378,21 @@ Route::get('/dashboard/ringkasan', function (Request $request) {
             );
         }
 
+        if (!empty($tanggalMulai)) {
+            $trendUp3Query->whereDate(
+                'ds.tanggal',
+                '>=',
+                $tanggalMulai
+            );
+        }
+
+        if (!empty($tanggalSelesai)) {
+            $trendUp3Query->whereDate(
+                'ds.tanggal',
+                '<=',
+                $tanggalSelesai
+            );
+        }
 
         /*
         |--------------------------------------------------------------------------
@@ -695,7 +406,8 @@ Route::get('/dashboard/ringkasan', function (Request $request) {
                 'ds.jam',
                 'ds.up3_id',
                 'up3.nama as up3_nama',
-                'ds.total_beban'
+                'ds.total_beban',
+                'ds.total_arus'
             )
             ->orderBy('ds.tanggal')
             ->orderBy('ds.jam')
@@ -726,7 +438,8 @@ Route::get('/dashboard/ringkasan', function (Request $request) {
                 ds.jam,
                 ds.up3_id,
                 up3.nama as up3_nama,
-                SUM(ds.total_beban) AS total_beban
+                SUM(ds.total_beban) AS total_beban,
+                SUM(ds.total_arus) AS total_arus
             ')
             ->groupBy(
                 'ds.tanggal',
@@ -982,24 +695,34 @@ Route::get('/dashboard/ringkasan', function (Request $request) {
             ->map(function ($items) {
 
                 $first = $items->first();
+        $siangItems = $items
+            ->filter(function ($item) {
 
-                $siang = $items
-                    ->filter(function ($item) {
+                return $item->jam >= '07:00:00'
+                    && $item->jam <= '17:00:00';
 
-                        return $item->jam >= '07:00:00'
-                            && $item->jam <= '17:00:00';
+            });
 
-                    })
-                    ->pluck('total_beban');
+        $malamItems = $items
+            ->filter(function ($item) {
 
-                $malam = $items
-                    ->filter(function ($item) {
+                return $item->jam >= '18:00:00'
+                    || $item->jam <= '06:00:00';
 
-                        return $item->jam >= '18:00:00'
-                            || $item->jam <= '06:00:00';
+            });
 
-                    })
-                    ->pluck('total_beban');
+
+        $siang = $siangItems
+            ->pluck('total_beban');
+
+        $malam = $malamItems
+            ->pluck('total_beban');
+
+        $siangArus = $siangItems
+            ->pluck('total_arus');
+
+        $malamArus = $malamItems
+            ->pluck('total_arus');
 
 
                 return (object) [
@@ -1017,13 +740,13 @@ Route::get('/dashboard/ringkasan', function (Request $request) {
                     */
 
                     'arus_siang' =>
-                        0,
+                        (float) ($siangArus->max() ?? 0),
 
                     'mw_siang' =>
                         (float) ($siang->max() ?? 0),
 
                     'arus_malam' =>
-                        0,
+                        (float) ($malamArus->max() ?? 0),
 
                     'mw_malam' =>
                         (float) ($malam->max() ?? 0),
@@ -1195,53 +918,65 @@ Route::get('/dashboard/ringkasan', function (Request $request) {
     |--------------------------------------------------------------------------
     */
 
-    $tabelUp3Rows = $rekapUp3
-        ->map(function ($item) {
+$tabelUp3Rows = $rekapUp3
+    ->map(function ($item) {
 
-            return (object) [
+        return (object) [
 
-                'up3_id' =>
-                    $item->up3_id,
+            'up3_id' =>
+                $item->up3_id,
 
-                'nama' =>
-                    $item->nama,
+            'nama' =>
+                $item->nama,
 
-                'mw_siang' =>
-                    (float) (
-                        $item->mw_siang
-                        ?? 0
-                    ),
+            'arus_siang' =>
+                (float) (
+                    $item->arus_siang
+                    ?? 0
+                ),
 
-                'mw_malam' =>
-                    (float) (
-                        $item->mw_malam
-                        ?? 0
-                    ),
+            'mw_siang' =>
+                (float) (
+                    $item->mw_siang
+                    ?? 0
+                ),
 
-                'avg_siang' =>
-                    (float) (
-                        $item->avg_siang
-                        ?? 0
-                    ),
+            'arus_malam' =>
+                (float) (
+                    $item->arus_malam
+                    ?? 0
+                ),
 
-                'avg_malam' =>
-                    (float) (
-                        $item->avg_malam
-                        ?? 0
-                    ),
-            ];
+            'mw_malam' =>
+                (float) (
+                    $item->mw_malam
+                    ?? 0
+                ),
 
-        });
+            'avg_siang' =>
+                (float) (
+                    $item->avg_siang
+                    ?? 0
+                ),
+
+            'avg_malam' =>
+                (float) (
+                    $item->avg_malam
+                    ?? 0
+                ),
+        ];
+
+    });
 
 
-    $tabelUp3Siang = $tabelUp3Rows
-        ->sortByDesc('mw_siang')
-        ->values();
+$tabelUp3Siang = $tabelUp3Rows
+    ->sortByDesc('mw_siang')
+    ->values();
 
 
-    $tabelUp3Malam = $tabelUp3Rows
-        ->sortByDesc('mw_malam')
-        ->values();
+$tabelUp3Malam = $tabelUp3Rows
+    ->sortByDesc('mw_malam')
+    ->values();
 
 /*
 |--------------------------------------------------------------------------
@@ -1452,7 +1187,21 @@ if (!empty($penyulangId)) {
     );
 }
 
+if (!empty($tanggalMulai)) {
+    $detailSummaryQuery->whereDate(
+        'ds.tanggal',
+        '>=',
+        $tanggalMulai
+    );
+}
 
+if (!empty($tanggalSelesai)) {
+    $detailSummaryQuery->whereDate(
+        'ds.tanggal',
+        '<=',
+        $tanggalSelesai
+    );
+}
 /*
 |--------------------------------------------------------------------------
 | FILTER PROVINSI / GI
@@ -1491,7 +1240,6 @@ if (!empty($garduIndukId)) {
             $garduIndukId
         );
 }
-
 
 /*
 |--------------------------------------------------------------------------
@@ -1658,53 +1406,6 @@ foreach ($detailSummaryQuery->cursor() as $row) {
 
     /*
     |--------------------------------------------------------------------------
-    | TRAFO
-    |--------------------------------------------------------------------------
-    |
-    | Kita perlu menjumlahkan semua penyulang
-    | pada tanggal + jam yang sama.
-    |
-    */
-
-    $trafoKey =
-        $master->trafo_id;
-
-
-    if (!isset($trafoAgg[$trafoKey])) {
-
-        $trafoAgg[$trafoKey] = [
-
-            'trafo_id' =>
-                $master->trafo_id,
-
-            'nama' =>
-                $master->trafo_nama,
-
-            'kapasitas' =>
-                (float) $master->kapasitas,
-
-            'hours' => [],
-        ];
-    }
-
-
-    if (
-        !isset(
-            $trafoAgg[$trafoKey]['hours'][$jamKey]
-        )
-    ) {
-
-        $trafoAgg[$trafoKey]['hours'][$jamKey] =
-            0;
-    }
-
-
-    $trafoAgg[$trafoKey]['hours'][$jamKey]
-        += $beban;
-
-
-    /*
-    |--------------------------------------------------------------------------
     | ULP
     |--------------------------------------------------------------------------
     |
@@ -1754,49 +1455,420 @@ foreach ($detailSummaryQuery->cursor() as $row) {
         += $arus;
 }
 
+/*
+|--------------------------------------------------------------------------
+| QUERY KHUSUS REKAP TRAFO
+|--------------------------------------------------------------------------
+|
+| Sumber:
+|   pengukuran
+|
+| Logika:
+|   1. SUM beban semua penyulang dalam 1 trafo
+|      pada tanggal + jam yang sama
+|
+|   2. Hasil tersebut menjadi beban trafo per jam
+|
+|   3. MAX dari seluruh jam = bebanTertinggi
+|
+| Tidak menggunakan dashboard_summary_jam.
+|
+*/
+
+$trafoPerJamQuery = DB::table('pengukuran as pg')
+    ->join(
+        'penyulang as p_trafo',
+        'p_trafo.id',
+        '=',
+        'pg.penyulang_id'
+    )
+    ->join(
+        'trafo as t_trafo',
+        't_trafo.id',
+        '=',
+        'p_trafo.trafo_id'
+    )
+    ->select(
+        't_trafo.id as trafo_id',
+        't_trafo.nama as trafo_nama',
+        't_trafo.mva as kapasitas',
+        'pg.tanggal',
+        'pg.jam'
+    )
+    ->selectRaw(
+        'SUM(pg.beban_mw) AS total_beban'
+    )
+    ->groupBy(
+        't_trafo.id',
+        't_trafo.nama',
+        't_trafo.mva',
+        'pg.tanggal',
+        'pg.jam'
+    );
+
+
+/*
+|--------------------------------------------------------------------------
+| FILTER TRAFO
+|--------------------------------------------------------------------------
+*/
+
+if (!empty($trafoId)) {
+
+    $trafoPerJamQuery->where(
+        't_trafo.id',
+        $trafoId
+    );
+}
+
+if (!empty($penyulangId)) {
+
+    $trafoPerJamQuery->where(
+        'p_trafo.id',
+        $penyulangId
+    );
+}
+
+if (!empty($tanggalMulai)) {
+
+    $trafoPerJamQuery->whereDate(
+        'pg.tanggal',
+        '>=',
+        $tanggalMulai
+    );
+}
+
+if (!empty($tanggalSelesai)) {
+
+    $trafoPerJamQuery->whereDate(
+        'pg.tanggal',
+        '<=',
+        $tanggalSelesai
+    );
+}
+
+if (!empty($garduIndukId)) {
+
+    $trafoPerJamQuery->where(
+        't_trafo.gardu_induk_id',
+        $garduIndukId
+    );
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| FILTER UP3 / PROVINSI
+|--------------------------------------------------------------------------
+*/
+
+if (
+    !empty($up3Id)
+    || !empty($provinsiId)
+) {
+
+    $trafoPerJamQuery
+        ->join(
+            'ulp as ulp_trafo',
+            'ulp_trafo.id',
+            '=',
+            'p_trafo.ulp_id'
+        )
+        ->join(
+            'unit_pelayanan as up3_trafo',
+            'up3_trafo.id',
+            '=',
+            'ulp_trafo.unit_pelayanan_id'
+        );
+}
+
+
+if (!empty($up3Id)) {
+
+    $trafoPerJamQuery->where(
+        'up3_trafo.id',
+        $up3Id
+    );
+}
+
+
+if (!empty($provinsiId)) {
+
+    $trafoPerJamQuery->where(
+        'up3_trafo.provinsi_id',
+        $provinsiId
+    );
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| BUILD TRAFO AGGREGATE
+|--------------------------------------------------------------------------
+*/
+
+$trafoAgg = [];
+
+foreach ($trafoPerJamQuery->cursor() as $row) {
+
+    $trafoIdRow =
+        $row->trafo_id;
+
+    $beban =
+        (float) $row->total_beban;
+
+
+    if (!isset($trafoAgg[$trafoIdRow])) {
+
+        $trafoAgg[$trafoIdRow] = [
+
+            'trafo_id' =>
+                $row->trafo_id,
+
+            'nama' =>
+                $row->trafo_nama,
+
+            'kapasitas' =>
+                (float) $row->kapasitas,
+
+            'hours' => [],
+        ];
+    }
+
+
+    $jamKey =
+        $row->tanggal
+        . '|'
+        . $row->jam;
+
+
+    $trafoAgg[$trafoIdRow]['hours'][$jamKey] =
+        $beban;
+}
 
 /*
 |--------------------------------------------------------------------------
 | REKAP PENYULANG
 |--------------------------------------------------------------------------
+|
+| Sumber:
+|   pengukuran
+|
+| Logika:
+|   BP Siang = MAX arus 07:00 - 17:00
+|   BP Malam = MAX arus 18:00 - 06:00
+|
+| Tidak menggunakan dashboard_summary_jam
+| agar data summary lama/stale tidak ikut terbawa.
+|
 */
 
-$rekapPenyulang = collect(
-    array_values($penyulangAgg)
-)
+$rekapPenyulangQuery = DB::table('pengukuran as pg')
+    ->join(
+        'penyulang as p',
+        'p.id',
+        '=',
+        'pg.penyulang_id'
+    )
+    ->join(
+        'trafo as t',
+        't.id',
+        '=',
+        'p.trafo_id'
+    )
+    ->join(
+        'gardu_induk as gi',
+        'gi.id',
+        '=',
+        't.gardu_induk_id'
+    )
+    ->join(
+        'ulp',
+        'ulp.id',
+        '=',
+        'p.ulp_id'
+    )
+    ->join(
+        'unit_pelayanan as up3',
+        'up3.id',
+        '=',
+        'ulp.unit_pelayanan_id'
+    )
+    ->select(
+        'p.id as penyulang_id',
+        'p.nama as nama',
+
+        't.id as trafo_id',
+        't.nama as trafo_nama',
+
+        'gi.id as gardu_induk_id',
+        'gi.nama as gardu_induk_nama',
+
+        'ulp.id as ulp_id',
+        'ulp.nama as ulp_nama',
+
+        'up3.id as up3_id',
+        'up3.nama as up3_nama'
+    )
+    ->selectRaw('
+        MAX(
+            CASE
+                WHEN pg.jam >= "07:00:00"
+                 AND pg.jam <= "17:00:00"
+                THEN pg.arus
+            END
+        ) AS bebanSiang
+    ')
+    ->selectRaw('
+        MAX(
+            CASE
+                WHEN pg.jam >= "18:00:00"
+                  OR pg.jam <= "06:00:00"
+                THEN pg.arus
+            END
+        ) AS bebanMalam
+    ')
+    ->selectRaw('MAX(pg.arus) AS total_beban')
+    ->selectRaw('AVG(pg.arus) AS rataRata')
+    ->groupBy(
+        'p.id',
+        'p.nama',
+
+        't.id',
+        't.nama',
+
+        'gi.id',
+        'gi.nama',
+
+        'ulp.id',
+        'ulp.nama',
+
+        'up3.id',
+        'up3.nama'
+    );
+
+
+/*
+|--------------------------------------------------------------------------
+| FILTER
+|--------------------------------------------------------------------------
+*/
+
+if (!empty($provinsiId)) {
+
+    $rekapPenyulangQuery->where(
+        'up3.provinsi_id',
+        $provinsiId
+    );
+}
+
+if (!empty($up3Id)) {
+
+    $rekapPenyulangQuery->where(
+        'up3.id',
+        $up3Id
+    );
+}
+
+if (!empty($garduIndukId)) {
+
+    $rekapPenyulangQuery->where(
+        'gi.id',
+        $garduIndukId
+    );
+}
+
+if (!empty($trafoId)) {
+
+    $rekapPenyulangQuery->where(
+        't.id',
+        $trafoId
+    );
+}
+
+if (!empty($penyulangId)) {
+
+    $rekapPenyulangQuery->where(
+        'p.id',
+        $penyulangId
+    );
+}
+
+if (!empty($tanggalMulai)) {
+
+    $rekapPenyulangQuery->whereDate(
+        'pg.tanggal',
+        '>=',
+        $tanggalMulai
+    );
+}
+
+if (!empty($tanggalSelesai)) {
+
+    $rekapPenyulangQuery->whereDate(
+        'pg.tanggal',
+        '<=',
+        $tanggalSelesai
+    );
+}
+/*
+|--------------------------------------------------------------------------
+| HASIL REKAP
+|--------------------------------------------------------------------------
+*/
+
+$rekapPenyulang = $rekapPenyulangQuery
+    ->orderByDesc('total_beban')
+    ->limit(10)
+    ->get()
     ->map(function ($item) {
 
-        $item['bebanSiang'] =
-            (float) (
-                $item['bebanSiang'] ?? 0
-            );
+        return (object) [
 
-        $item['bebanMalam'] =
-            (float) (
-                $item['bebanMalam'] ?? 0
-            );
+            'penyulang_id' =>
+                $item->penyulang_id,
 
-        $item['total_beban'] =
-            (float) (
-                $item['total_beban'] ?? 0
-            );
+            'nama' =>
+                $item->nama,
 
-        $item['rataRata'] =
-            $item['count_beban'] > 0
-                ? $item['sum_beban']
-                    / $item['count_beban']
-                : 0;
+            'trafo_id' =>
+                $item->trafo_id,
 
-        unset(
-            $item['sum_beban'],
-            $item['count_beban']
-        );
+            'trafo_nama' =>
+                $item->trafo_nama,
 
-        return (object) $item;
+            'gardu_induk_id' =>
+                $item->gardu_induk_id,
+
+            'gardu_induk_nama' =>
+                $item->gardu_induk_nama,
+
+            'ulp_id' =>
+                $item->ulp_id,
+
+            'ulp_nama' =>
+                $item->ulp_nama,
+
+            'up3_id' =>
+                $item->up3_id,
+
+            'up3_nama' =>
+                $item->up3_nama,
+
+            'bebanSiang' =>
+                (float) ($item->bebanSiang ?? 0),
+
+            'bebanMalam' =>
+                (float) ($item->bebanMalam ?? 0),
+
+            'total_beban' =>
+                (float) ($item->total_beban ?? 0),
+
+            'rataRata' =>
+                (float) ($item->rataRata ?? 0),
+        ];
 
     })
-    ->sortByDesc('total_beban')
-    ->take(10)
     ->values();
 
 
@@ -1947,130 +2019,208 @@ $persentaseKapasitasTrafo = collect([
 |--------------------------------------------------------------------------
 | REKAP ULP
 |--------------------------------------------------------------------------
+|
+| Beban Siang = MAX total MW ULP per jam, 07:00 - 17:00
+| Beban Malam = MAX total MW ULP per jam, 18:00 - 06:00
+|
+| Arus Siang = MAX total arus ULP per jam
+| Arus Malam = MAX total arus ULP per jam
+|
+| Sumber langsung:
+| pengukuran
+|
 */
 
-$rekapUlp = collect(
-    array_values($ulpAgg)
-)
+$ulpPerJamQuery = DB::table('pengukuran as pg')
+    ->join('penyulang as p', 'p.id', '=', 'pg.penyulang_id')
+    ->join('trafo as t', 't.id', '=', 'p.trafo_id')
+    ->join('gardu_induk as gi', 'gi.id', '=', 't.gardu_induk_id')
+    ->join('ulp', 'ulp.id', '=', 'p.ulp_id')
+    ->join('unit_pelayanan as up3', 'up3.id', '=', 'ulp.unit_pelayanan_id')
+    ->select(
+        'ulp.id as ulp_id',
+        'ulp.nama as ulp_nama',
+        'up3.id as up3_id',
+        'up3.nama as up3_nama',
+        'pg.tanggal',
+        'pg.jam'
+    )
+    ->selectRaw('SUM(pg.beban_mw) AS total_beban')
+    ->selectRaw('SUM(pg.arus) AS total_arus')
+    ->groupBy(
+        'ulp.id',
+        'ulp.nama',
+        'up3.id',
+        'up3.nama',
+        'pg.tanggal',
+        'pg.jam'
+    );
+
+/*
+|--------------------------------------------------------------------------
+| FILTER
+|--------------------------------------------------------------------------
+*/
+
+if (!empty($provinsiId)) {
+    $ulpPerJamQuery->where(
+        'up3.provinsi_id',
+        $provinsiId
+    );
+}
+
+if (!empty($up3Id)) {
+    $ulpPerJamQuery->where(
+        'up3.id',
+        $up3Id
+    );
+}
+
+if (!empty($garduIndukId)) {
+    $ulpPerJamQuery->where(
+        'gi.id',
+        $garduIndukId
+    );
+}
+
+if (!empty($trafoId)) {
+    $ulpPerJamQuery->where(
+        't.id',
+        $trafoId
+    );
+}
+
+if (!empty($penyulangId)) {
+    $ulpPerJamQuery->where(
+        'p.id',
+        $penyulangId
+    );
+}
+
+if (!empty($tanggalMulai)) {
+    $ulpPerJamQuery->whereDate(
+        'pg.tanggal',
+        '>=',
+        $tanggalMulai
+    );
+}
+
+if (!empty($tanggalSelesai)) {
+    $ulpPerJamQuery->whereDate(
+        'pg.tanggal',
+        '<=',
+        $tanggalSelesai
+    );
+}
+
+/*
+|--------------------------------------------------------------------------
+| AGGREGATE ULP
+|--------------------------------------------------------------------------
+*/
+
+$ulpAgg = [];
+
+foreach ($ulpPerJamQuery->cursor() as $row) {
+
+    $ulpId = $row->ulp_id;
+
+    if (!isset($ulpAgg[$ulpId])) {
+        $ulpAgg[$ulpId] = [
+            'ulp_id' => $ulpId,
+            'ulp_nama' => $row->ulp_nama,
+            'up3_id' => $row->up3_id,
+            'up3_nama' => $row->up3_nama,
+
+            'siangBeban' => [],
+            'malamBeban' => [],
+
+            'siangArus' => [],
+            'malamArus' => [],
+        ];
+    }
+
+    $beban = (float) ($row->total_beban ?? 0);
+    $arus  = (float) ($row->total_arus ?? 0);
+
+    $jam = (int) substr((string) $row->jam, 0, 2);
+
+    /*
+    |--------------------------------------------------------------------------
+    | SIANG
+    |--------------------------------------------------------------------------
+    */
+
+    if ($jam >= 7 && $jam <= 17) {
+
+        $ulpAgg[$ulpId]['siangBeban'][] = $beban;
+        $ulpAgg[$ulpId]['siangArus'][]  = $arus;
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | MALAM
+    |--------------------------------------------------------------------------
+    */
+
+    if ($jam >= 18 || $jam <= 6) {
+
+        $ulpAgg[$ulpId]['malamBeban'][] = $beban;
+        $ulpAgg[$ulpId]['malamArus'][]  = $arus;
+    }
+}
+
+/*
+|--------------------------------------------------------------------------
+| REKAP ULP FINAL
+|--------------------------------------------------------------------------
+*/
+
+$rekapUlp = collect(array_values($ulpAgg))
     ->map(function ($item) {
 
-        $siangBeban = [];
-        $malamBeban = [];
+        $siangBeban = $item['siangBeban'] ?? [];
+        $malamBeban = $item['malamBeban'] ?? [];
 
-        $siangArus = [];
-        $malamArus = [];
-
-
-        foreach (
-            $item['hours']
-            as $jamKey => $hour
-        ) {
-
-            $parts =
-                explode('|', $jamKey);
-
-            $jam =
-                $parts[1] ?? '00:00:00';
-
-
-            if (
-                $jam >= '07:00:00'
-                && $jam <= '17:00:00'
-            ) {
-
-                $siangBeban[] =
-                    $hour['beban'];
-
-                $siangArus[] =
-                    $hour['arus'];
-            }
-
-
-            if (
-                $jam >= '18:00:00'
-                || $jam <= '06:00:00'
-            ) {
-
-                $malamBeban[] =
-                    $hour['beban'];
-
-                $malamArus[] =
-                    $hour['arus'];
-            }
-        }
-
-
-        $bebanSiang =
-            !empty($siangBeban)
-                ? max($siangBeban)
-                : 0;
-
-        $bebanMalam =
-            !empty($malamBeban)
-                ? max($malamBeban)
-                : 0;
-
-        $arusSiang =
-            !empty($siangArus)
-                ? max($siangArus)
-                : 0;
-
-        $arusMalam =
-            !empty($malamArus)
-                ? max($malamArus)
-                : 0;
-
-        $rataRataSiang =
-            !empty($siangBeban)
-                ? array_sum($siangBeban)
-                    / count($siangBeban)
-                : 0;
-
-        $rataRataMalam =
-            !empty($malamBeban)
-                ? array_sum($malamBeban)
-                    / count($malamBeban)
-                : 0;
-
+        $siangArus = $item['siangArus'] ?? [];
+        $malamArus = $item['malamArus'] ?? [];
 
         return (object) [
 
-            'ulp_id' =>
-                $item['ulp_id'],
+            'ulp_id' => $item['ulp_id'],
+            'ulp_nama' => $item['ulp_nama'],
 
-            'nama' =>
-                $item['nama'],
+            'up3_id' => $item['up3_id'],
+            'up3_nama' => $item['up3_nama'],
 
-            'arusSiang' =>
-                (float) $arusSiang,
+            'bebanSiang' => count($siangBeban)
+                ? max($siangBeban)
+                : 0,
 
-            'bebanSiang' =>
-                (float) $bebanSiang,
+            'bebanMalam' => count($malamBeban)
+                ? max($malamBeban)
+                : 0,
 
-            'arusMalam' =>
-                (float) $arusMalam,
+            'arusSiang' => count($siangArus)
+                ? max($siangArus)
+                : 0,
 
-            'bebanMalam' =>
-                (float) $bebanMalam,
+            'arusMalam' => count($malamArus)
+                ? max($malamArus)
+                : 0,
 
-            'rataRataSiang' =>
-                (float) $rataRataSiang,
+            'rataRataSiang' => count($siangBeban)
+                ? array_sum($siangBeban) / count($siangBeban)
+                : 0,
 
-            'rataRataMalam' =>
-                (float) $rataRataMalam,
-
-            'rataRata' =>
-                (
-                    $rataRataSiang
-                    + $rataRataMalam
-                ) / 2,
+            'rataRataMalam' => count($malamBeban)
+                ? array_sum($malamBeban) / count($malamBeban)
+                : 0,
         ];
-
     })
     ->sortByDesc('bebanSiang')
     ->take(10)
     ->values();
-
 
 /*
 |--------------------------------------------------------------------------
@@ -2113,248 +2263,5 @@ return response()->json([
     'persentaseKapasitasTrafo' =>
         $persentaseKapasitasTrafo,
 ]);
-    /*
-    |--------------------------------------------------------------------------
-    | RESPONSE
-    |--------------------------------------------------------------------------
-    */
 
-    return response()->json([
-
-        'statistik' =>
-            $statistik,
-
-        'trendSiang' =>
-            $trendSiang,
-
-        'trendMalam' =>
-            $trendMalam,
-
-        'trendHarian' =>
-            $trendHarian,
-
-        'rekapUp3' =>
-            $rekapUp3,
-
-        'tabelUp3Siang' =>
-            $tabelUp3Siang,
-
-        'tabelUp3Malam' =>
-            $tabelUp3Malam,
-
-        'rekapPenyulang' =>
-            $rekapPenyulang,
-
-        'rekapTrafo' =>
-            $rekapTrafo,
-
-        'rekapUlp' =>
-            $rekapUlp,
-
-        'persentaseKapasitasTrafo' =>
-            $persentaseKapasitasTrafo,
-    ]);
-});
-
-Route::get('/dashboard-trend-test', function (Request $request) {
-
-    /*
-    |--------------------------------------------------------------------------
-    | TYPE / PERIODE
-    |--------------------------------------------------------------------------
-    */
-
-    $type = $request->input('type', 'all');
-
-    if (!in_array($type, ['all', 'bulanan'])) {
-
-        return response()->json([
-            'message' => 'Type yang tersedia: all, bulanan'
-        ], 422);
-    }
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | FILTER TANGGAL
-    |--------------------------------------------------------------------------
-    */
-
-    $startDate = null;
-    $endDate = null;
-
-    if ($type === 'bulanan') {
-
-        $bulan = $request->input('bulan');
-        $tahun = $request->input('tahun');
-
-        if (
-            !$bulan ||
-            !$tahun ||
-            !is_numeric($bulan) ||
-            !is_numeric($tahun) ||
-            (int) $bulan < 1 ||
-            (int) $bulan > 12
-        ) {
-
-            return response()->json([
-                'message' => 'Untuk type=bulanan, bulan dan tahun wajib diisi.'
-            ], 422);
-        }
-
-        try {
-
-            $date = \Carbon\Carbon::createFromDate(
-                (int) $tahun,
-                (int) $bulan,
-                1
-            );
-
-            $startDate = $date
-                ->copy()
-                ->startOfMonth()
-                ->toDateString();
-
-            $endDate = $date
-                ->copy()
-                ->endOfMonth()
-                ->toDateString();
-
-        } catch (\Throwable $e) {
-
-            return response()->json([
-                'message' => 'Bulan atau tahun tidak valid.'
-            ], 422);
-        }
-    }
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | QUERY PEAK PER PENYULANG PER HARI
-    |--------------------------------------------------------------------------
-    |
-    | Tahap pertama:
-    |
-    | tanggal + penyulang
-    |
-    | lalu cari MAX(MW) masing-masing penyulang
-    |
-    */
-
-    $query = DB::table('pengukuran')
-        ->join(
-            'penyulang',
-            'pengukuran.penyulang_id',
-            '=',
-            'penyulang.id'
-        );
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | FILTER PERIODE
-    |--------------------------------------------------------------------------
-    */
-
-    if ($type === 'bulanan') {
-
-        $query->whereBetween(
-            'pengukuran.tanggal',
-            [$startDate, $endDate]
-        );
-    }
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | PEAK PENYULANG PER TANGGAL
-    |--------------------------------------------------------------------------
-    */
-
-    $peakPenyulangPerHari = $query
-        ->selectRaw('
-            pengukuran.tanggal as tanggal,
-            penyulang.id as penyulang_id,
-
-            MAX(
-                CASE
-                    WHEN pengukuran.jam >= "06:00:00"
-                     AND pengukuran.jam < "18:00:00"
-                    THEN pengukuran.beban_mw
-                END
-            ) as peak_siang,
-
-            MAX(
-                CASE
-                    WHEN pengukuran.jam >= "18:00:00"
-                      OR pengukuran.jam < "06:00:00"
-                    THEN pengukuran.beban_mw
-                END
-            ) as peak_malam
-        ')
-        ->groupBy(
-            'pengukuran.tanggal',
-            'penyulang.id'
-        );
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | SUM PEAK SELURUH PENYULANG PER HARI
-    |--------------------------------------------------------------------------
-    */
-
-    $trendHarian = DB::query()
-        ->fromSub(
-            $peakPenyulangPerHari,
-            'peak_penyulang'
-        )
-        ->selectRaw('
-            tanggal,
-
-            SUM(peak_siang) as siang,
-            SUM(peak_malam) as malam
-        ')
-        ->groupBy('tanggal')
-        ->orderBy('tanggal')
-        ->get()
-        ->map(function ($row) {
-
-            return [
-                'tanggal' => $row->tanggal,
-
-                'siang' => (float) ($row->siang ?? 0),
-
-                'malam' => (float) ($row->malam ?? 0),
-            ];
-        })
-        ->values();
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | RESPONSE
-    |--------------------------------------------------------------------------
-    */
-
-    return response()->json([
-        'type' => $type,
-
-        'periode' => $type === 'all'
-            ? [
-                'jenis' => 'all',
-                'tanggal_awal' => null,
-                'tanggal_akhir' => null,
-            ]
-            : [
-                'jenis' => 'bulanan',
-                'bulan' => (int) $request->bulan,
-                'tahun' => (int) $request->tahun,
-                'tanggal_awal' => $startDate,
-                'tanggal_akhir' => $endDate,
-            ],
-
-        'trendHarian' => $trendHarian,
-    ]);
 });
