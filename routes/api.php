@@ -1,10 +1,14 @@
 <?php
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rules\Password;
 use App\Models\Pengukuran;
 use App\Models\GarduInduk;
+use App\Models\User;
 
 $updateDashboardSummary = function ($penyulangId) {
 
@@ -89,7 +93,7 @@ $updateDashboardSummary = function ($penyulangId) {
     );
 };
 
-Route::get('/pengukuran', function (Request $request) {
+Route::middleware('auth:sanctum')->get('/pengukuran', function (Request $request) {
     $query = Pengukuran::with(
         'penyulang.trafo.garduInduk'
     );
@@ -106,7 +110,7 @@ Route::get('/pengukuran', function (Request $request) {
     return response()->json($pengukuran);
 });
 
-Route::post('/pengukuran', function (Request $request) use ($updateDashboardSummary) {
+Route::middleware('auth:sanctum')->post('/pengukuran', function (Request $request) use ($updateDashboardSummary) {
     $validated = $request->validate([
         'penyulang_id' => 'required|exists:penyulang,id',
         'tanggal' => 'required|date',
@@ -143,7 +147,7 @@ Route::post('/pengukuran', function (Request $request) use ($updateDashboardSumm
     ], 201);
 });
 
-Route::put('/pengukuran/{id}', function (Request $request, $id) use ($updateDashboardSummary) {
+Route::middleware('auth:sanctum')->put('/pengukuran/{id}', function (Request $request, $id) use ($updateDashboardSummary) {
     $pengukuran = Pengukuran::findOrFail($id);
 
     $validated = $request->validate([
@@ -176,7 +180,7 @@ Route::put('/pengukuran/{id}', function (Request $request, $id) use ($updateDash
     ]);
 });
 
-Route::get('/gardu-induk', function () {
+Route::middleware('auth:sanctum')->get('/gardu-induk', function () {
     $gardu = GarduInduk::with([
         'ulp.unitPelayanan.provinsi',
         'trafo.penyulang'
@@ -185,7 +189,7 @@ Route::get('/gardu-induk', function () {
     return response()->json($gardu);
 });
 
-Route::get('/provinsi', function () {
+Route::middleware('auth:sanctum')->get('/provinsi', function () {
     $provinsi = App\Models\Provinsi::with([
         'unitPelayanan'
     ])->get();
@@ -193,7 +197,7 @@ Route::get('/provinsi', function () {
     return response()->json($provinsi);
 });
 
-Route::get('/dashboard', function (Request $request) {
+Route::middleware('auth:sanctum')->get('/dashboard', function (Request $request) {
 
     /*
     |--------------------------------------------------------------------------
@@ -487,7 +491,7 @@ Route::get('/dashboard', function (Request $request) {
             ];
         })
         ->values();
-        
+
     /*
     |--------------------------------------------------------------------------
     | RESPONSE
@@ -517,7 +521,7 @@ Route::get('/dashboard', function (Request $request) {
 ]);
 });
 
-Route::get('/dashboard/ringkasan', function (Request $request) {
+Route::middleware('auth:sanctum')->get('/dashboard/ringkasan', function (Request $request) {
 
     /*
     |--------------------------------------------------------------------------
@@ -2156,7 +2160,7 @@ return response()->json([
     ]);
 });
 
-Route::get('/dashboard-trend-test', function (Request $request) {
+Route::middleware('auth:sanctum')->get('/dashboard-trend-test', function (Request $request) {
 
     /*
     |--------------------------------------------------------------------------
@@ -2357,4 +2361,51 @@ Route::get('/dashboard-trend-test', function (Request $request) {
 
         'trendHarian' => $trendHarian,
     ]);
+});
+
+Route::post('/login', function (Request $request) {
+    $credentials = $request->validate([
+        'email'    => ['required', 'email'],
+        'password' => ['required'],
+    ]);
+
+    if (! Auth::attempt($credentials)) {
+        return response()->json(['message' => 'Email atau password salah'], 422);
+    }
+
+    $user = Auth::user();
+
+    return response()->json([
+        'token' => $user->createToken('web')->plainTextToken,
+        'user'  => $user,
+    ]);
+});
+
+Route::post('/register', function (Request $request) {
+    $validated = $request->validate([
+        'name'     => ['required', 'string', 'max:255'],
+        'email'    => ['required', 'email', 'max:255', 'unique:users,email'],
+        'password' => ['required', 'confirmed', Password::min(8)],
+    ]);
+
+    $user = User::create([
+        'name'     => $validated['name'],
+        'email'    => $validated['email'],
+        'password' => Hash::make($validated['password']),
+    ]);
+
+    return response()->json([
+        'token' => $user->createToken('web')->plainTextToken,
+        'user'  => $user,
+    ], 201);
+});
+
+Route::post('/logout', function (Request $request) {
+    $request->user()->currentAccessToken()->delete();
+
+    return response()->noContent();
+});
+
+Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
+    return $request->user()->only(['id', 'name', 'email']);
 });
