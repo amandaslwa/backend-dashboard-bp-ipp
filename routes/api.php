@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules\Password;
+use Illuminate\Validation\Rules\Password as PasswordRule;
 use App\Models\Pengukuran;
 use App\Models\GarduInduk;
 use App\Models\User;
@@ -2381,25 +2382,6 @@ Route::post('/login', function (Request $request) {
     ]);
 });
 
-Route::post('/register', function (Request $request) {
-    $validated = $request->validate([
-        'name'     => ['required', 'string', 'max:255'],
-        'email'    => ['required', 'email', 'max:255', 'unique:users,email'],
-        'password' => ['required', 'confirmed', Password::min(8)],
-    ]);
-
-    $user = User::create([
-        'name'     => $validated['name'],
-        'email'    => $validated['email'],
-        'password' => Hash::make($validated['password']),
-    ]);
-
-    return response()->json([
-        'token' => $user->createToken('web')->plainTextToken,
-        'user'  => $user,
-    ], 201);
-});
-
 Route::post('/logout', function (Request $request) {
     $request->user()->currentAccessToken()->delete();
 
@@ -2409,3 +2391,30 @@ Route::post('/logout', function (Request $request) {
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user()->only(['id', 'name', 'email']);
 });
+
+Route::post('/change-password', function (Request $request) {
+    $request->validate([
+        'email'            => ['required', 'email'],
+        'current_password' => ['required'],
+        'password'         => ['required', 'confirmed', 'different:current_password', PasswordRule::min(8)],
+    ]);
+
+    $user = User::where('email', $request->email)->first();
+
+    // One message for both "no such email" and "wrong password"
+    if (! $user || ! Hash::check($request->current_password, $user->password)) {
+        return response()->json([
+            'message' => 'Email atau password lama salah.',
+            'errors'  => ['current_password' => ['Email atau password lama salah.']],
+        ], 422);
+    }
+
+    $user->forceFill([
+        'password'             => Hash::make($request->password),
+        'must_change_password' => false,
+    ])->save();
+
+    $user->tokens()->delete(); // sign out every device
+
+    return response()->json(['message' => 'Password berhasil diubah.']);
+})->middleware('throttle:5,1');
