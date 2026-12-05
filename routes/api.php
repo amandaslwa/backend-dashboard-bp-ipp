@@ -96,7 +96,7 @@ $updateDashboardSummary = function ($penyulangId) {
     );
 };
 
-Route::middleware('auth:sanctum')->get('/pengukuran', function (Request $request) {
+Route::get('/pengukuran', function (Request $request) {
     $query = Pengukuran::with(
         'penyulang.trafo.garduInduk'
     );
@@ -108,12 +108,13 @@ Route::middleware('auth:sanctum')->get('/pengukuran', function (Request $request
     $pengukuran = $query
         ->orderBy('tanggal')
         ->orderBy('jam')
+        ->limit(10)
         ->get();
 
     return response()->json($pengukuran);
 });
 
-Route::middleware('auth:sanctum')->post('/pengukuran', function (Request $request) use ($updateDashboardSummary) {
+Route::post('/pengukuran', function (Request $request) use ($updateDashboardSummary) {
     $validated = $request->validate([
         'penyulang_id' => 'required|exists:penyulang,id',
         'tanggal' => 'required|date',
@@ -241,7 +242,7 @@ Route::put('/pengukuran/{id}', function (Request $request, $id) use ($updateDash
     ]);
 });
 
-Route::middleware('auth:sanctum')->get('/gardu-induk', function () {
+Route::get('/gardu-induk', function () {
     $gardu = GarduInduk::with([
         'ulp.unitPelayanan.provinsi',
         'trafo.penyulang'
@@ -250,7 +251,7 @@ Route::middleware('auth:sanctum')->get('/gardu-induk', function () {
     return response()->json($gardu);
 });
 
-Route::middleware('auth:sanctum')->get('/provinsi', function () {
+Route::get('/provinsi', function () {
     $provinsi = App\Models\Provinsi::with([
         'unitPelayanan'
     ])->get();
@@ -258,7 +259,7 @@ Route::middleware('auth:sanctum')->get('/provinsi', function () {
     return response()->json($provinsi);
 });
 
-Route::middleware('auth:sanctum')->get('/dashboard', function (Request $request) {
+Route::get('/dashboard', function (Request $request) {
 
     /*
     |--------------------------------------------------------------------------
@@ -582,7 +583,7 @@ Route::middleware('auth:sanctum')->get('/dashboard', function (Request $request)
 ]);
 });
 
-Route::middleware('auth:sanctum')->get('/dashboard/ringkasan', function (Request $request) {
+Route::get('/dashboard/ringkasan', function (Request $request) {
 
     /*
     |--------------------------------------------------------------------------
@@ -2221,7 +2222,7 @@ return response()->json([
     ]);
 });
 
-Route::middleware('auth:sanctum')->get('/dashboard-trend-test', function (Request $request) {
+Route::get('/dashboard-trend-test', function (Request $request) {
 
     /*
     |--------------------------------------------------------------------------
@@ -2448,7 +2449,7 @@ Route::post('/logout', function (Request $request) {
     return response()->noContent();
 });
 
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
+Route::get('/user', function (Request $request) {
     return $request->user()->only(['id', 'name', 'email']);
 });
 

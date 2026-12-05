@@ -22,7 +22,6 @@ class CreateUser extends Command
                 'name'     => ['required', 'string', 'max:255'],
                 'email'    => ['required', 'email', 'unique:users,email'],
                 'password' => ['required', 'min:8'],
-                'must_change_password' => true,
             ]
         );
 
@@ -33,10 +32,11 @@ class CreateUser extends Command
             return self::FAILURE;
         }
 
-        User::create([
+        User::forceCreate([
             'name'     => $this->argument('name'),
             'email'    => $this->argument('email'),
             'password' => Hash::make($password),
+            'must_change_password' => true,
         ]);
 
         $this->info('User created.');
