@@ -1,11 +1,15 @@
 <?php
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\DB;
-use App\Http\Controllers\PengukuranController;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rules\Password;
+use Illuminate\Validation\Rules\Password as PasswordRule;
 use App\Models\Pengukuran;
 use App\Models\GarduInduk;
+use App\Models\User;
 use Carbon\Carbon;
 
 
@@ -104,6 +108,7 @@ Route::get('/pengukuran', function (Request $request) {
     $pengukuran = $query
         ->orderBy('tanggal')
         ->orderBy('jam')
+        ->limit(10)
         ->get();
 
     return response()->json($pengukuran);
@@ -2419,3 +2424,58 @@ Route::get('/dashboard-trend-test', function (Request $request) {
         'trendHarian' => $trendHarian,
     ]);
 });
+
+Route::post('/login', function (Request $request) {
+    $credentials = $request->validate([
+        'email'    => ['required', 'email'],
+        'password' => ['required'],
+    ]);
+
+    if (! Auth::attempt($credentials)) {
+        return response()->json(['message' => 'Email atau password salah'], 422);
+    }
+
+    $user = Auth::user();
+
+    return response()->json([
+        'token' => $user->createToken('web')->plainTextToken,
+        'user'  => $user,
+    ]);
+});
+
+Route::post('/logout', function (Request $request) {
+    $request->user()->currentAccessToken()->delete();
+
+    return response()->noContent();
+});
+
+Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
+    return $request->user()->only(['id', 'name', 'email']);
+});
+
+Route::post('/change-password', function (Request $request) {
+    $request->validate([
+        'email'            => ['required', 'email'],
+        'current_password' => ['required'],
+        'password'         => ['required', 'confirmed', 'different:current_password', PasswordRule::min(8)],
+    ]);
+
+    $user = User::where('email', $request->email)->first();
+
+    // One message for both "no such email" and "wrong password"
+    if (! $user || ! Hash::check($request->current_password, $user->password)) {
+        return response()->json([
+            'message' => 'Email atau password lama salah.',
+            'errors'  => ['current_password' => ['Email atau password lama salah.']],
+        ], 422);
+    }
+
+    $user->forceFill([
+        'password'             => Hash::make($request->password),
+        'must_change_password' => false,
+    ])->save();
+
+    $user->tokens()->delete(); // sign out every device
+
+    return response()->json(['message' => 'Password berhasil diubah.']);
+})->middleware('throttle:5,1');
