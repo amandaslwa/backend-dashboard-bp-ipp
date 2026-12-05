@@ -2449,7 +2449,7 @@ Route::post('/logout', function (Request $request) {
     return response()->noContent();
 });
 
-Route::get('/user', function (Request $request) {
+Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user()->only(['id', 'name', 'email']);
 });
 
