@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\PengukuranController;
 use App\Models\Pengukuran;
 use App\Models\GarduInduk;
+use Carbon\Carbon;
 
 
 $updateDashboardSummary = function ($penyulangId) {
