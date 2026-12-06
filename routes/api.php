@@ -97,21 +97,42 @@ $updateDashboardSummary = function ($penyulangId) {
 };
 
 Route::get('/pengukuran', function (Request $request) {
-    $query = Pengukuran::with(
-        'penyulang.trafo.garduInduk'
+   $query = Pengukuran::with('penyulang.trafo.garduInduk');
+
+    // Date
+    $query->when($request->filled('tanggal'), fn ($q) =>
+        $q->whereDate('tanggal', $request->tanggal)
     );
 
-    if ($request->filled('tanggal')) {
-        $query->whereDate('tanggal', $request->tanggal);
-    }
+    // Penyulang
+    $query->when($request->filled('penyulang_id'), fn ($q) =>
+        $q->where('penyulang_id', $request->penyulang_id)
+    );
 
-    $pengukuran = $query
-        ->orderBy('tanggal')
-        ->orderBy('jam')
-        ->limit(10)
-        ->get();
+    // Trafo
+    $query->when($request->filled('trafo_id'), fn ($q) =>
+        $q->whereHas('penyulang', fn ($p) =>
+            $p->where('trafo_id', $request->trafo_id)
+        )
+    );
 
-    return response()->json($pengukuran);
+    // Gardu Induk
+    $query->when($request->filled('gardu_induk_id'), fn ($q) =>
+        $q->whereHas('penyulang.trafo', fn ($t) =>
+            $t->where('gardu_induk_id', $request->gardu_induk_id)
+        )
+    );
+
+    // UP3 (by name, matching what the frontend currently sends)
+    $query->when($request->filled('up3'), fn ($q) =>
+        $q->whereHas('penyulang.trafo.garduInduk.ulp.unitPelayanan', fn ($u) =>
+            $u->where('nama', $request->up3)
+        )
+    );
+
+    return response()->json(
+        $query->orderBy('tanggal')->orderBy('jam')->get()
+    );
 });
 
 Route::post('/pengukuran', function (Request $request) use ($updateDashboardSummary) {
