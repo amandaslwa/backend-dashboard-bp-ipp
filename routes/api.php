@@ -211,15 +211,15 @@ Route::get('/pengukuran/export', function (Request $request) {
             $out = fopen('php://output', 'w');
             fwrite($out, "\xEF\xBB\xBF"); // BOM so Excel reads UTF-8 correctly
 
-            fputcsv($out, ['Gardu Induk', 'Trafo', 'Penyulang', 'Tanggal', 'Jam', 'Arus (A)', 'Tegangan', 'Beban (MW)']);
+            fputcsv($out, [ 'Tanggal', 'Jam', 'Gardu Induk', 'Trafo', 'Penyulang', 'Arus (A)', 'Tegangan', 'Beban (MW)']);
 
             foreach ($query->lazy(500) as $item) {
                 fputcsv($out, [
+                    substr($item->tanggal, 0, 10),
+                    substr($item->jam, 0, 5),
                     $item->penyulang->trafo->garduInduk->nama,
                     $item->penyulang->trafo->nama,
                     $item->penyulang->nama,
-                    substr($item->tanggal, 0, 10),
-                    substr($item->jam, 0, 5),
                     $item->arus,
                     $item->tegangan,
                     $item->beban_mw,
@@ -2040,7 +2040,7 @@ $rekapTrafoSemua = collect(
 */
 
 $rekapTrafo = $rekapTrafoSemua
-    ->take(10)
+    ->take(15)
     ->values();
 
 
