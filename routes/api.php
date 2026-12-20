@@ -10,7 +10,14 @@ use Illuminate\Validation\Rules\Password as PasswordRule;
 use App\Models\Pengukuran;
 use App\Models\GarduInduk;
 use App\Models\User;
+use App\Imports\MasterDataImport;
+use App\Imports\PengukuranImport;
+use App\Models\Penyulang;
 use Carbon\Carbon;
+use Maatwebsite\Excel\Facades\Excel;
+use PhpOffice\PhpSpreadsheet\IOFactory;
+use PhpOffice\PhpSpreadsheet\Reader\IReadFilter;
+use PhpOffice\PhpSpreadsheet\Reader\Xlsx;
 
 
 $updateDashboardSummary = function ($penyulangId) {
@@ -2500,3 +2507,100 @@ Route::post('/change-password', function (Request $request) {
 
     return response()->json(['message' => 'Password berhasil diubah.']);
 })->middleware('throttle:5,1');
+
+Route::middleware('auth:sanctum')->prefix('import')->group(function () {
+
+    $rules = ['file' => ['required', 'file', 'mimes:xlsx', 'max:51200']]; // 50 MB
+
+    // POST /api/import/master-data
+    Route::post('/master-data', function (Request $request) use ($rules) {
+        $request->validate($rules);
+
+        try {
+            $spreadsheet = IOFactory::load($request->file('file')->getRealPath());
+
+            DB::transaction(function () use ($spreadsheet) {
+                foreach ($spreadsheet->getWorksheetIterator() as $worksheet) {
+                    $rows = $worksheet->toArray(null, true, true, false);
+
+                    if (empty($rows)) {
+                        continue;
+                    }
+
+                    (new MasterDataImport(trim($worksheet->getTitle())))
+                        ->collection(collect($rows));
+                }
+            });
+
+            $spreadsheet->disconnectWorksheets();
+        } catch (Throwable $e) {
+            report($e);
+            return response()->json(['message' => 'Import gagal: ' . $e->getMessage()], 422);
+        }
+
+        return response()->json(['message' => 'Import master data selesai']);
+    });
+
+    // POST /api/import/pengukuran/preview  (replaces check:pengukuran)
+    Route::post('/pengukuran/preview', function (Request $request) use ($rules) {
+        $request->validate($rules);
+
+        $mapping = Penyulang::with('trafo')->get()
+            ->filter(fn ($p) => $p->trafo)
+            ->mapWithKeys(fn ($p) => [
+                strtolower(trim($p->trafo->nama) . '|' . trim($p->nama)) => $p->id,
+            ]);
+
+        $reader = new Xlsx();
+        $reader->setReadDataOnly(true);
+        $reader->setReadFilter(new class implements IReadFilter {
+            public function readCell($column, $row, $worksheetName = ''): bool
+            {
+                return $row <= 11;
+            }
+        });
+
+        $sheet = $reader->load($request->file('file')->getRealPath())->getSheet(0);
+
+        $rows = [];
+        for ($row = 2; $row <= 11; $row++) {
+            $trafo     = trim((string) $sheet->getCell("A{$row}")->getValue());
+            $penyulang = trim((string) $sheet->getCell("B{$row}")->getValue());
+
+            if ($trafo === '' && $penyulang === '') {
+                continue;
+            }
+
+            $id = $mapping[strtolower("{$trafo}|{$penyulang}")] ?? null;
+
+            $rows[] = [
+                'row'          => $row,
+                'trafo'        => $trafo,
+                'penyulang'    => $penyulang,
+                'tanggal'      => $sheet->getCell("C{$row}")->getValue(),
+                'jam'          => $sheet->getCell("D{$row}")->getValue(),
+                'arus'         => $sheet->getCell("E{$row}")->getValue(),
+                'tegangan'     => $sheet->getCell("F{$row}")->getValue(),
+                'beban_mw'     => $sheet->getCell("G{$row}")->getValue(),
+                'penyulang_id' => $id,
+                'found'        => $id !== null,
+            ];
+        }
+
+        return response()->json(['rows' => $rows]);
+    });
+
+    // POST /api/import/pengukuran
+    Route::post('/pengukuran', function (Request $request) use ($rules) {
+        $request->validate($rules);
+
+        try {
+            Excel::import(new PengukuranImport, $request->file('file'));
+        } catch (Throwable $e) {
+            report($e);
+            return response()->json(['message' => 'Import gagal: ' . $e->getMessage()], 422);
+        }
+
+        return response()->json(['message' => 'Import pengukuran selesai']);
+    });
+});
